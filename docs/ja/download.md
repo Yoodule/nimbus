@@ -6,7 +6,7 @@
 
 <div class="prereq-callout" markdown="1">
 
-**前提条件:** Nimbus のインストール前に <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (Mac の場合は <a href="https://orbstack.dev/" target="_blank">OrbStack</a>) がインストールされ、**実行中** である必要があります。インストールは無料で、数分で完了します。
+**実行環境:** Docker が利用可能な場合は Docker を推奨し、自動的に使用します。Docker のない対応 Linux ホストでは、インストーラーが Docker 不要の PRoot ランタイムを選択します。macOS と Windows では引き続き Docker Desktop または OrbStack が必要です。
 
 **クイックチェック — まずこれを実行:**
 
@@ -14,7 +14,11 @@
 docker ps
 ```
 
-`CONTAINER ID` の表 (または「no containers」の行) が表示されれば Docker は起動済みで、そのまま進められます。`Cannot connect to the Docker daemon` と表示された場合は Docker Desktop (macOS / Windows) を起動するか、Linux では `sudo systemctl start docker` を実行してから再試行してください。
+Linux に Docker がインストールされていない場合は、そのまま続行できます。Docker はインストール済みでもデーモンが停止している場合は、Docker を起動するか PRoot を明示的に選択してください：
+
+``bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+``
 
 </div>
 
@@ -49,8 +53,8 @@ docker ps
 
     - **OS:** macOS 12 Monterey 以降 (Apple Silicon または Intel)
     - **Docker:** Docker Desktop 4.x+ または [OrbStack](https://orbstack.dev/) — デーモンが実行中であること
-    - **Python:** 3.12+ (未インストールの場合は [`uv`](https://astral.sh/uv) 経由で自動インストール)
-    - **ディスク:** CLI 用に約 30 MB、Docker イメージ取得後は約 2 GB
+    - **ホストツール:** Python 3、curl、tar、sha256sum、setsid、標準コアユーティリティ（Docker-free Linux のみ）
+    - **CLI ダウンロード:** 約 30 MB
     - **RAM:** 最低 4 GB、推奨 8 GB
 
     **特定バージョンを指定:**
@@ -79,7 +83,10 @@ docker ps
     **システム要件:**
 
     - **OS:** glibc 2.31+ (Ubuntu 22.04、Debian 12、Fedora 39、Arch)
-    - **Docker:** Docker Desktop 4.x+、[OrbStack](https://orbstack.dev/)、またはヘッドレスの Docker Engine — デーモンが実行中であること
+    - **ランタイム:** Docker Engine + Compose (推奨)、または対応 Linux で Docker 不要の PRoot
+    - **CPU:** x86_64 (amd64) または ARM64 (aarch64)
+    - **glibc:** Docker は 2.31 以上、PRoot は 2.36 以上
+    - **ディスク:** Docker は 2 GB、PRoot のインストールと更新には 5 GB 以上の空き容量
     - **Python:** 3.12+ (未インストールの場合は [`uv`](https://astral.sh/uv) 経由で自動インストール)
     - **ディスク:** CLI 用に約 30 MB、Docker イメージ取得後は約 2 GB
     - **RAM:** 最低 4 GB、推奨 8 GB
@@ -147,7 +154,9 @@ CLI はその場で自身をアップグレードします。`mcp.json`、`.env`
 
 ```bash
 nimbus upgrade
-```
+``
+
+Docker モードでは、`nimbus upgrade` でサービスイメージを更新し、`nimbus update` で CLI バイナリを更新します。`nimbus update --gateway` は両方を更新します。Docker のない Linux では、`nimbus update` または `nimbus upgrade` が CLI、PRoot スクリプト、サービスのルートファイルシステムをまとめて更新します。バージョンを指定する場合は `nimbus update v1.0.3` を使用します（`--version` は付けません）。`
 
 特定のバージョンにアップグレードするには:
 
@@ -159,17 +168,19 @@ nimbus update --version v1.0.3
 
 ## アンインストール
 
-CLI、ゲートウェイ、ローカルの Docker スタック、インストールディレクトリを 1 ステップで削除します:
+CLI、ゲートウェイ、ローカルランタイム、インストールディレクトリを 1 ステップで削除します：
 
 ```bash
 nimbus uninstall
 ```
 
-将来的に再インストールするため、設定 (mcp.json、.env、トークン) を残しておきたい場合は `--keep-config` を指定してください:
+Docker モードで設定（`mcp.json`、`.env`、トークン）を残して再インストールするには、`--keep-config` を指定します：
 
-```bash
+``bash
 nimbus uninstall --keep-config
-```
+``
+
+Docker-free Linux モードでは `--keep-config` はサポートされません。対話型ターミナルでは確認を求め、その後 Nimbus ディレクトリ全体とローカルデータを削除します。
 
 ---
 
@@ -205,7 +216,7 @@ curl -fsSL https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh -o /
 
 ### Docker がないマシンにもインストールできますか?
 
-いいえ。Nimbus には動作中の Docker デーモンが必要です — ゲートウェイ、Qdrant、Postgres、Redis、バンドルされた MCP サーバーはすべてコンテナで動作します。macOS / Windows では Docker Desktop または OrbStack を使用し、Linux では Docker Engine を使用してください。Docker に到達できない場合は `nimbus doctor` がその旨を伝えます。
+はい。対応する Linux ホストで利用できます。Docker 実行ファイルがない場合、公式インストーラーは PRoot ランタイムを自動選択します。Linux amd64/arm64、glibc 2.36 以上、5 GB 以上の空き容量、ptrace が許可されたホストが必要です。macOS と Windows では引き続き Docker Desktop または OrbStack が必要です。PRoot は互換性のための仕組みであり、Docker や仮想マシンと同等のセキュリティ境界ではありません。
 
 ### ダウンロードサイズはどれくらいですか?
 

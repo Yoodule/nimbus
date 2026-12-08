@@ -18,7 +18,7 @@ By installing, running, or utilizing Nimbus, you ("User" or "you") agree to be b
 
 Nimbus is an orchestration suite designed to run local and remote Model Context Protocol (MCP) servers, databases, and dashboard environments.
 
-* **Containerized Isolation:** The Software runs containerized on your local host machine using Docker. Apart from explicitly mapped data directories (such as `~/.nimbus` or local repository folders for session storage, Qdrant indexes, and PostgreSQL data), the Software is isolated from your host operating system and host files.
+* **Runtime isolation:** The Docker runtime uses local Docker containers and mapped data directories. The Docker-free Linux runtime uses PRoot for compatibility, but PRoot is not a security boundary equivalent to Docker namespaces or a virtual machine. Users must not rely on PRoot to isolate mutually untrusted workloads. In either mode, explicitly mapped Nimbus data directories remain under the user's control.
 * **Open-Source & Source-Available Components:** The core gateway and associated CLI are licensed under our project license (see `LICENSE` in the root repository).
 
 ## 2. Onboarding & Registration Telemetry

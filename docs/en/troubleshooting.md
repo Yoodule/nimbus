@@ -279,3 +279,18 @@ Open an issue on the [Nimbus tracker](https://github.com/Yoodule/nimbus/issues) 
 - Anything from `~/.nimbus/logs/` that looks related
 
 The CLI never sends your `.env` or OAuth tokens — those are yours to redact, but the rest of the diagnostics are safe to share.
+
+## Docker-free Linux runtime
+
+The Docker-free runtime is supported on Linux amd64/arm64 with glibc 2.36+,
+at least 5 GB free disk space and host ptrace support. Run nimbus doctor to
+check PRoot, host compatibility, disk space and service health.
+
+If Docker is installed but its daemon is stopped, automatic mode keeps the
+Docker path. Start Docker with sudo systemctl start docker, or explicitly
+rerun the installer with NIMBUS_RUNTIME=proot set on the bash process:
+
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+
+PRoot is a compatibility runtime, not a security boundary equivalent to
+Docker or a virtual machine.

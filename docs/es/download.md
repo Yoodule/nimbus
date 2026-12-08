@@ -6,7 +6,7 @@
 
 <div class="prereq-callout" markdown="1">
 
-**Requisito previo:** Nimbus necesita <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (o <a href="https://orbstack.dev/" target="_blank">OrbStack</a> en Mac) instalado y **en ejecución** antes de instalar. La instalación es gratis y lleva un par de minutos.
+**Requisito de runtime:** Docker es recomendado y se usa automáticamente cuando está disponible. En Linux compatible sin Docker, el instalador selecciona el runtime PRoot sin Docker. macOS y Windows siguen necesitando Docker Desktop u OrbStack.
 
 **Comprobación rápida — ejecuta esto primero:**
 
@@ -14,7 +14,11 @@
 docker ps
 ```
 
-Si ves una tabla `CONTAINER ID` (o una fila "no containers"), Docker está arriba y todo listo. Si ves `Cannot connect to the Docker daemon`, inicia Docker Desktop (macOS / Windows) o `sudo systemctl start docker` (Linux) e inténtalo de nuevo.
+Si Docker no está instalado en Linux, puedes continuar sin él. Si Docker está instalado pero el daemon está detenido, inicia Docker o selecciona PRoot explícitamente:
+
+``bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+``
 
 </div>
 
@@ -49,8 +53,8 @@ Si ves una tabla `CONTAINER ID` (o una fila "no containers"), Docker está arrib
 
     - **SO:** macOS 12 Monterey o posterior (Apple Silicon o Intel)
     - **Docker:** Docker Desktop 4.x+ o [OrbStack](https://orbstack.dev/) — el demonio debe estar en ejecución
-    - **Python:** 3.12+ (se instala automáticamente con [`uv`](https://astral.sh/uv) si falta)
-    - **Disco:** ~30 MB para el CLI, ~2 GB una vez que se descargan las imágenes Docker
+    - **Herramientas del host:** Python 3, curl, tar, sha256sum, setsid y utilidades básicas (solo Linux Docker-free)
+    - **Descarga del CLI:** ~30 MB.
     - **RAM:** 4 GB mínimo, 8 GB recomendado
 
     **Fija una versión específica:**
@@ -79,7 +83,10 @@ Si ves una tabla `CONTAINER ID` (o una fila "no containers"), Docker está arrib
     **Requisitos del sistema:**
 
     - **SO:** glibc 2.31+ (Ubuntu 22.04, Debian 12, Fedora 39, Arch)
-    - **Docker:** Docker Desktop 4.x+, [OrbStack](https://orbstack.dev/), o un Docker Engine headless — el demonio debe estar en ejecución
+    - **Runtime:** Docker Engine + Compose (recomendado) o PRoot sin Docker en Linux compatible
+    - **CPU:** x86_64 (amd64) o ARM64 (aarch64)
+    - **glibc:** 2.31+ para Docker; 2.36+ para PRoot
+    - **Disco:** 2 GB para Docker; al menos 5 GB libres para la instalación y las actualizaciones PRoot
     - **Python:** 3.12+ (se instala automáticamente con [`uv`](https://astral.sh/uv) si falta)
     - **Disco:** ~30 MB para el CLI, ~2 GB una vez que se descargan las imágenes Docker
     - **RAM:** 4 GB mínimo, 8 GB recomendado
@@ -147,7 +154,9 @@ El CLI se actualiza a sí mismo en sitio. Tu `mcp.json`, `.env`, tokens de OAuth
 
 ```bash
 nimbus upgrade
-```
+``
+
+En modo Docker, `nimbus upgrade` actualiza las imágenes de los servicios y `nimbus update` actualiza el binario CLI. `nimbus update --gateway` actualiza ambos. En Linux sin Docker, `nimbus update` o `nimbus upgrade` actualiza juntos el CLI, los scripts PRoot y los sistemas de archivos de los servicios; para fijar una versión usa `nimbus update v1.0.3` (sin `--version`).`
 
 Para actualizar a una versión específica:
 
@@ -159,17 +168,19 @@ nimbus update --version v1.0.3
 
 ## Desinstalar
 
-Elimina el CLI, la pasarela, la pila local de Docker y el directorio de instalación en un solo paso:
+Elimina el CLI, la pasarela, el runtime local y el directorio de instalación en un solo paso:
 
 ```bash
 nimbus uninstall
 ```
 
-Si quieres conservar tu configuración (mcp.json, .env, tokens) para una reinstalación futura, pasa `--keep-config`:
+En modo Docker, conserva la opción `--keep-config` para guardar tu configuración (`mcp.json`, `.env` y tokens) para una reinstalación:
 
-```bash
+``bash
 nimbus uninstall --keep-config
-```
+``
+
+En el modo Docker-free de Linux, `--keep-config` no está disponible. El comando solicita confirmación en terminales interactivos y elimina el directorio Nimbus completo, incluidos los datos locales.
 
 ---
 
@@ -205,7 +216,7 @@ El instalador actual sigue la redirección CDN de GitHub, detecta tu arquitectur
 
 ### ¿Puedo instalar en una máquina sin Docker?
 
-No. Nimbus requiere un daemon de Docker en ejecución — la pasarela, Qdrant, Postgres, Redis y los servidores MCP incluidos se ejecutan en contenedores. En macOS / Windows usa Docker Desktop u OrbStack; en Linux usa Docker Engine. `nimbus doctor` te dirá si Docker no está accesible.
+Sí, en hosts Linux compatibles. El instalador oficial selecciona automáticamente el runtime PRoot cuando no encuentra Docker. Es compatible con Linux amd64/arm64, glibc 2.36+, al menos 5 GB libres y hosts que permiten ptrace. macOS y Windows siguen necesitando Docker Desktop u OrbStack. PRoot es un mecanismo de compatibilidad, no una frontera de seguridad equivalente a Docker o una máquina virtual.
 
 ### ¿Cuánto pesa la descarga?
 

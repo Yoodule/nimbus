@@ -17,8 +17,15 @@
 </div>
 
 <p style="color: #737373; font-size: 0.9em; margin: 0 0 32px 0; text-align: center;">
-  One command installs the CLI, the gateway, and every bundled MCP server. The video walks through Docker prerequisites, the OpenRouter API key step, the optional Agent Dashboard, and importing a workflow.
+  One command installs the CLI, gateway, and bundled MCP servers. The installer uses Docker when available and supports a Docker-free PRoot runtime on compatible Linux hosts.
 </p>
+
+## Runtime options
+
+The same installer command supports Docker on Linux, macOS and Windows. On
+Linux, it also supports a Docker-free PRoot runtime for compatible amd64 and
+arm64 hosts. Docker remains recommended where available; PRoot is not a
+security boundary equivalent to Docker or a VM.
 
 ## Two ways to use Nimbus
 
@@ -208,22 +215,22 @@ Other tools live on the same transport for the agent's own bookkeeping — `nimb
   <em>For the technical user: every command Nimbus understands. Most people only need <code>nimbus start</code> and <code>nimbus doctor</code> — the rest is for when something goes sideways.</em>
 </p>
 
-The `nimbus` CLI controls the lifecycle of your local containerized workspace.
+The `nimbus` CLI controls the lifecycle of your local Nimbus workspace across Docker and Docker-free Linux runtimes.
 
 | Command | Action |
 |:---|:---|
-| `nimbus start` | Boot services. Provisions and starts all Docker containers (postgres, redis, qdrant, gateway). |
-| `nimbus start --build` | Re-build & boot. Rebuilds Docker images from the current source and boots services cleanly. |
-| `nimbus start --gateway` | Headless mode. Runs only the gateway container — skip the full stack for CI or remote MCP-only use. |
-| `nimbus start --fresh` | Wipe data volumes. Regenerates Postgres/Redis credentials and re-initializes the data directory. |
-| `nimbus stop` | Tear down. Safely terminates all container services and frees system ports. |
-| `nimbus upgrade` | Refresh container images. Pulls new gateway/dashboard images, runs the one-time Qdrant schema migration if needed, and `compose up -d --build`. |
-| `nimbus update [--gateway]` | Self-update the **CLI binary** itself. Downloads the platform archive, verifies SHA256 + minisign signature, atomic-replaces the running binary. `--gateway` also pulls + restarts the gateway container in the same run. |
-| `nimbus uninstall` | Uninstall. Removes the Nimbus CLI, containers, configuration, and `~/.nimbus/`. |
-| `nimbus doctor` | Diagnose. Checks Docker, version skew, container health, update freshness, credential drift. Exit code: 0 = clean, 1 = any warning. |
-| `nimbus dashboard install` | Install the optional Agent Dashboard companion. |
-| `nimbus dashboard uninstall` | Remove the Dashboard container and service block. |
-| `nimbus dashboard status` | Show whether the Dashboard is enabled and its container state. |
+| `nimbus start` | Start services using the selected runtime. Docker mode starts containers; Docker-free Linux mode starts the PRoot-managed services. |
+| `nimbus start --build` | Docker mode only. Rebuilds Docker images from the current source and boots services cleanly. |
+| `nimbus start --gateway` | Docker mode only. Runs only the gateway container — skip the full stack for CI or remote MCP-only use. |
+| `nimbus start --fresh` | Docker mode only. Wipes Docker data volumes, regenerates Postgres/Redis credentials and re-initializes the data directory. |
+| `nimbus stop` | Safely stop all Nimbus services and free their ports. |
+| `nimbus upgrade` | Refresh service images or Docker-free root filesystems, depending on the selected runtime. |
+| `nimbus update [--gateway]` | Updates the CLI. In Docker-free Linux mode, also refreshes the runtime scripts and service root filesystems; `--gateway` is Docker-only. |
+| `nimbus uninstall` | Removes the runtime, configuration and local data. Docker mode supports `--keep-config`; Docker-free mode confirms interactively and removes the full Nimbus home. |
+| `nimbus doctor` | Diagnose. Checks Docker or PRoot compatibility, service health, version skew and credential drift. |
+| `nimbus dashboard install` | Install the optional Agent Dashboard companion in Docker mode; it is included in the Docker-free runtime. |
+| `nimbus dashboard uninstall` | Docker mode only. The Docker-free runtime includes the Dashboard as part of its managed stack and cannot remove it independently. |
+| `nimbus dashboard status` | Show Dashboard state in Docker mode or service state in Docker-free Linux mode. |
 | `nimbus config <subcommand>` | Manage `~/.nimbus/.env` (list, get, set, unset, append, prepend, remove). |
 | `nimbus mcp <subcommand>` | Manage `~/.nimbus/mcp.json` (list, get, set, remove). |
 | `nimbus agent "<prompt>" [--model <id>]` | Send a prompt to the dashboard's `nimbus_agent` and stream the response. Defaults to `openrouter/free`. |
