@@ -6,7 +6,7 @@
 
 <div class="prereq-callout" markdown="1">
 
-**前置条件:** 安装 Nimbus 前,需要先安装并**运行** <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a>(Mac 上也可以使用 <a href="https://orbstack.dev/" target="_blank">OrbStack</a>)。安装免费,只需几分钟。
+**运行环境:** 推荐使用 Docker，检测到可用时安装程序会自动使用。对于没有 Docker 的兼容 Linux 主机，安装程序会选择 Docker-free PRoot 运行时。macOS 和 Windows 仍需要 Docker Desktop 或 OrbStack。
 
 **快速检查 —— 请先运行以下命令:**
 
@@ -14,7 +14,11 @@
 docker ps
 ```
 
-如果看到 `CONTAINER ID` 表格(或一行"no containers"),说明 Docker 已启动,可以继续。如果看到 `Cannot connect to the Docker daemon`,请启动 Docker Desktop(macOS / Windows)或执行 `sudo systemctl start docker`(Linux)后重试。
+如果 Linux 上没有安装 Docker，可以直接继续安装。如果已安装 Docker 但守护进程未运行，请启动 Docker，或明确选择 PRoot：
+
+``bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+``
 
 </div>
 
@@ -49,8 +53,8 @@ docker ps
 
     - **操作系统:** macOS 12 Monterey 或更高版本(Apple Silicon 或 Intel)
     - **Docker:** Docker Desktop 4.x+ 或 [OrbStack](https://orbstack.dev/) —— 守护进程必须处于运行状态
-    - **Python:** 3.12+(如果未安装,会通过 [`uv`](https://astral.sh/uv) 自动安装)
-    - **磁盘:** CLI 约需 30 MB,拉取 Docker 镜像后约 2 GB
+    - **主机工具:** Python 3、curl、tar、sha256sum、setsid 和标准核心工具（仅 Docker-free Linux）
+    - **CLI 下载:** 约 30 MB
     - **内存:** 最低 4 GB,推荐 8 GB
 
     **固定到特定版本:**
@@ -79,7 +83,10 @@ docker ps
     **系统要求:**
 
     - **操作系统:** glibc 2.31+(Ubuntu 22.04、Debian 12、Fedora 39、Arch)
-    - **Docker:** Docker Desktop 4.x+、[OrbStack](https://orbstack.dev/),或无头 Docker Engine —— 守护进程必须处于运行状态
+    - **运行时:** 推荐 Docker Engine + Compose；兼容 Linux 也可使用 Docker-free PRoot
+    - **CPU:** x86_64 (amd64) 或 ARM64 (aarch64)
+    - **glibc:** Docker 模式 2.31+；PRoot 模式 2.36+
+    - **磁盘:** Docker 模式 2 GB；PRoot 安装和更新至少预留 5 GB
     - **Python:** 3.12+(如果未安装,会通过 [`uv`](https://astral.sh/uv) 自动安装)
     - **磁盘:** CLI 约需 30 MB,拉取 Docker 镜像后约 2 GB
     - **内存:** 最低 4 GB,推荐 8 GB
@@ -147,7 +154,9 @@ CLI 会原地升级自身。`mcp.json`、`.env`、OAuth 令牌和 Qdrant 索引�
 
 ```bash
 nimbus upgrade
-```
+``
+
+Docker 模式下，`nimbus upgrade` 更新服务镜像，`nimbus update` 更新 CLI 二进制文件；`nimbus update --gateway` 会同时更新两者。没有 Docker 的 Linux 模式下，`nimbus update` 或 `nimbus upgrade` 会一起更新 CLI、PRoot 脚本和服务根文件系统。指定版本时使用 `nimbus update v1.0.3`（不要加 `--version`）。`
 
 升级到特定版本:
 
@@ -159,17 +168,19 @@ nimbus update --version v1.0.3
 
 ## 卸载
 
-一步移除 CLI、网关、本地 Docker 栈和安装目录:
+一步移除 CLI、网关、本地运行时和安装目录：
 
 ```bash
 nimbus uninstall
 ```
 
-如果希望保留你的配置(mcp.json、.env、令牌)以便将来重新安装,请加上 `--keep-config`:
+Docker 模式下，如需在重新安装前保留配置（`mcp.json`、`.env` 和令牌），请使用 `--keep-config`：
 
-```bash
+``bash
 nimbus uninstall --keep-config
-```
+``
+
+Docker-free Linux 模式不支持 `--keep-config`。交互式终端会先要求确认，然后删除整个 Nimbus 目录及本地数据。
 
 ---
 
@@ -205,7 +216,7 @@ curl -fsSL https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh -o /
 
 ### 我可以在没有 Docker 的机器上安装吗?
 
-不可以。Nimbus 需要运行中的 Docker 守护进程 — 网关、Qdrant、Postgres、Redis 以及捆绑的 MCP 服务器都运行在容器中。在 macOS / Windows 上使用 Docker Desktop 或 OrbStack;在 Linux 上使用 Docker Engine。`nimbus doctor` 会告诉你 Docker 是否不可达。
+可以，但仅限受支持的 Linux 主机。未检测到 Docker 可执行文件时，官方安装程序会自动选择 PRoot 运行时。支持 Linux amd64/arm64、glibc 2.36 及以上、至少 5 GB 可用磁盘空间，并要求主机允许 ptrace。macOS 和 Windows 仍需要 Docker Desktop 或 OrbStack。PRoot 是兼容性运行机制，并不提供与 Docker 或虚拟机等同的安全隔离边界。
 
 ### 下载体积有多大?
 

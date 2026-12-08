@@ -6,7 +6,7 @@
 
 <div class="prereq-callout" markdown="1">
 
-**Prerequisite:** Nimbus needs <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (or <a href="https://orbstack.dev/" target="_blank">OrbStack</a> on Mac) installed and **running** before you install. Installation is free and takes a couple of minutes.
+**Runtime prerequisite:** Docker is recommended and used automatically when available. On supported Linux hosts without Docker, the same installer selects the Docker-free PRoot runtime. macOS and Windows still require Docker Desktop or OrbStack.
 
 **Quick check — run this first:**
 
@@ -14,7 +14,13 @@
 docker ps
 ```
 
-If you see a `CONTAINER ID` table (or a "no containers" row), Docker is up and you're good to go. If you see `Cannot connect to the Docker daemon`, start Docker Desktop (macOS / Windows) or `sudo systemctl start docker` (Linux) and try again.
+If Docker is not installed on Linux, you can continue without it. If Docker is
+installed but its daemon is stopped, start it before installing, or explicitly
+select PRoot with NIMBUS_RUNTIME=proot:
+
+```bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+```
 
 </div>
 
@@ -78,11 +84,14 @@ If you see a `CONTAINER ID` table (or a "no containers" row), Docker is up and y
 
     **System requirements:**
 
-    - **OS:** glibc 2.31+ (Ubuntu 22.04, Debian 12, Fedora 39, Arch)
-    - **Docker:** Docker Desktop 4.x+, [OrbStack](https://orbstack.dev/), or a headless Docker Engine — daemon must be running
-    - **Python:** 3.12+ (auto-installed via [`uv`](https://astral.sh/uv) if missing)
-    - **Disk:** ~30 MB for the CLI, ~2 GB once Docker images are pulled
-    - **RAM:** 4 GB minimum, 8 GB recommended
+    - **OS:** Supported glibc-based Linux distribution.
+    - **Runtime:** Docker Engine + Compose (recommended), or Docker-free PRoot mode.
+    - **CPU:** x86_64 (amd64) or ARM64 (aarch64).
+    - **glibc:** 2.31+ for Docker mode; 2.36+ for Docker-free mode.
+    - **Disk:** ~2 GB for Docker mode; at least 5 GB free for Docker-free installation and updates.
+    - **Host tools:** Python 3, curl, tar, sha256sum, setsid and standard core utilities (Docker-free Linux only).
+    - **RAM:** 4 GB minimum, 8 GB recommended.
+    - **Docker-free compatibility:** host ptrace support and outbound HTTPS access to GitHub, GHCR and Docker Hub.
 
     **Pin a specific version:**
 
@@ -143,37 +152,58 @@ Every release is SLSA-attested by GitHub Actions. You can view the attestation o
 
 ## Upgrade
 
-There are two upgrade paths, for different things:
+Docker mode has separate CLI and service updates:
 
-```bash
-nimbus upgrade           # refresh container images (gateway + dashboard)
-nimbus update            # self-update the CLI binary itself
-nimbus update --gateway  # self-update the CLI + pull/restart the gateway container
-```
+``bash
+nimbus upgrade           # refresh service images (gateway + dashboard)
+nimbus update            # self-update the CLI binary
+nimbus update --gateway  # self-update the CLI + pull/restart the gateway
+``
 
-Your `mcp.json`, `.env`, OAuth tokens, and the Qdrant index are preserved across either.
+In Docker-free Linux mode, `nimbus update` (or `nimbus upgrade`) refreshes the
+CLI, PRoot runtime scripts and service root filesystems together, then restarts
+the stack. The Docker-free wrapper does not support the Docker-only
+`--gateway` flag.
 
-To pin a version during install, set `NIMBUS_VERSION` on the right-hand side of the pipe:
+Your `mcp.json`, `.env`, OAuth credentials and persistent database/vector data
+are preserved across updates.
 
-```bash
+To pin a version during install, set `NIMBUS_VERSION` on the right-hand side
+of the pipe:
+
+``bash
 curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_VERSION=v1.0.3 bash
-```
+``
 
 ---
 
 ## Uninstall
 
-Removes the CLI, the gateway, the local Docker stack, and the install directory in one step:
+Docker mode:
 
-```bash
+``bash
 nimbus uninstall
-```
+``
 
-If you want to keep your config (mcp.json, .env, tokens) for a future reinstall, pass `--keep-config`:
+To keep your config (`mcp.json`, `.env`, tokens) for a future reinstall, pass
+`--keep-config`:
 
-```bash
+``bash
 nimbus uninstall --keep-config
-```
+``
+
+Docker-free Linux mode:
+
+``bash
+nimbus uninstall
+``
+
+The Docker-free runtime asks for confirmation in interactive terminals before
+deleting the local database/vector data, credentials and configuration. In
+non-interactive shells it proceeds without a prompt. It does not currently
+support `--keep-config`.
+
+---
 
 ---
 
@@ -181,15 +211,29 @@ nimbus uninstall --keep-config
 
 The installer writes everything under `~/.nimbus/` (or `$NIMBUS_HOME` if you set it):
 
-```
+``text
 ~/.nimbus/
-├── nimbus                # CLI shim
-├── nimbus-gateway-*      # Compiled gateway binary
-├── mcp.json              # Server registry
-├── servers/              # Bundled MCP servers
-├── .env                  # Local config (OPENROUTER_API_KEY, QDRANT_URL, …)
-└── logs/                 # Runtime logs
-```
+├── nimbus                 # CLI in Docker mode; runtime shim in Docker-free mode
+├── nimbus-linux-<arch>    # compiled CLI used by the Docker-free shim
+├── compose.yaml           # pinned service image references
+├── mcp.json               # MCP server registry and user configuration
+├── .env                   # local configuration and secrets
+├── servers/               # bundled MCP servers (Docker mode)
+├── projects/              # local project workspace
+├── runtime/rootless/      # Docker-free Linux service scripts
+├── bin/proot              # pinned PRoot executable (Docker-free Linux)
+├── images/                # unpacked service root filesystems (Docker-free Linux)
+├── data/                  # persistent service and authentication data
+├── logs/                  # runtime logs
+├── run/                   # managed process IDs and runtime state
+└── release/               # installed version and release templates
+``
+
+
+The runtime-specific directories (runtime/rootless/, bin/proot, images/,
+run/ and release/) are created only when the Docker-free Linux runtime is
+selected. The data/, mcp.json, .env and projects/ directories are shared
+with Docker mode.
 
 It also adds `export NIMBUS_HOME` and `PATH` to your shell config (`~/.zshrc`, `~/.bashrc`, or `$PROFILE` on Windows) so `nimbus` is on your PATH in new shells.
 
@@ -209,15 +253,19 @@ The current installer follows GitHub's CDN redirect, detects your architecture, 
 
 ### Can I install on a machine without Docker?
 
-No. Nimbus requires a running Docker daemon — the gateway, Qdrant, Postgres, Redis, and the bundled MCP servers all run containerized. On macOS / Windows use Docker Desktop or OrbStack; on Linux use Docker Engine. `nimbus doctor` will tell you if Docker isn't reachable.
+Yes, on supported Linux hosts. The official installer automatically selects the Docker-free PRoot runtime when the Docker executable is not installed. It supports Linux amd64 and arm64, glibc 2.36+, at least 5 GB free disk space and hosts that permit ptrace.
+
+macOS and Windows still require Docker Desktop or OrbStack. If Docker is installed but its daemon is stopped, the installer keeps the Docker path rather than silently creating a second runtime. You can explicitly choose with `NIMBUS_RUNTIME=docker` or `NIMBUS_RUNTIME=proot`.
+
+PRoot is a compatibility mechanism, not a security boundary equivalent to Docker namespaces or a virtual machine. Use Docker when you need stronger workload isolation.
 
 ### How big is the download?
 
-The CLI tarball is ~30 MB compressed. The Docker images it pulls on first start add another ~2 GB (gateway, Qdrant, Postgres, Redis, Playwright/Chromium).
+The CLI archive is approximately 30 MB. Docker mode downloads roughly 2 GB of service images on first start. Docker-free Linux mode needs at least 5 GB of free disk space during installation and updates for staging and runtime data.
 
 ### Where do my OAuth tokens live?
 
-In-memory by default — re-approve on restart. The gateway's OAuth client manages the dance; tokens are not persisted to disk in the default install.
+OAuth credentials are stored locally under the Nimbus data directory (data/auth in Docker mode and data/gateway-auth in Docker-free mode). They persist across restarts and are not sent to Nimbus servers. Keep the directory private; uninstall removes it with the rest of the local data.
 
 ### Does this work on Apple Silicon under Rosetta?
 
