@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -924,6 +924,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#docker-free-linux-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker-free Linux runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1372,6 +1383,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#docker-free-linux-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker-free Linux runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1564,6 +1586,16 @@
 <li>Anything from <code>~/.nimbus/logs/</code> that looks related</li>
 </ul>
 <p>The CLI never sends your <code>.env</code> or OAuth tokens — those are yours to redact, but the rest of the diagnostics are safe to share.</p>
+<h2 id="docker-free-linux-runtime">Docker-free Linux runtime</h2>
+<p>The Docker-free runtime is supported on Linux amd64/arm64 with glibc 2.36+,
+at least 5 GB free disk space and host ptrace support. Run nimbus doctor to
+check PRoot, host compatibility, disk space and service health.</p>
+<p>If Docker is installed but its daemon is stopped, automatic mode keeps the
+Docker path. Start Docker with sudo systemctl start docker, or explicitly
+rerun the installer with NIMBUS_RUNTIME=proot set on the bash process:</p>
+<p>curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash</p>
+<p>PRoot is a compatibility runtime, not a security boundary equivalent to
+Docker or a virtual machine.</p>
 
 
 

@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1027,11 +1027,13 @@
 </p>
 
 <div class="prereq-callout">
-<p><strong>사전 요구 사항:</strong> Nimbus를 설치하기 전에 <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (또는 Mac에서는 <a href="https://orbstack.dev/" target="_blank">OrbStack</a>) 이 설치되어 <strong>실행 중</strong>이어야 합니다. 설치는 무료이며 몇 분이면 끝납니다.</p>
+<p><strong>런타임 요구 사항:</strong> Docker를 권장하며 사용 가능한 경우 자동으로 사용합니다. Docker가 없는 호환 Linux 호스트에서는 설치 프로그램이 Docker-free PRoot 런타임을 선택합니다. macOS와 Windows에서는 계속 Docker Desktop 또는 OrbStack이 필요합니다.</p>
 <p><strong>빠른 확인 — 먼저 실행해 보세요.</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>ps
 </code></pre></div>
-<p><code>CONTAINER ID</code> 표 (또는 "no containers" 행)가 보이면 Docker가 실행 중이며 바로 진행할 수 있습니다. <code>Cannot connect to the Docker daemon</code> 이 보이면 Docker Desktop (macOS / Windows) 을 시작하거나 (Linux) <code>sudo systemctl start docker</code> 를 실행한 뒤 다시 시도하세요.</p>
+<p>Linux에 Docker가 설치되어 있지 않으면 Docker 없이 계속 진행할 수 있습니다. Docker는 설치되어 있지만 데몬이 중지된 경우 Docker를 시작하거나 PRoot를 명시적으로 선택하세요.</p>
+<p><code>bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash</code></p>
 </div>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 12px; margin: 24px 0 16px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
   <iframe src="https://www.youtube.com/embed/7IWGp7vRJbA" title="Nimbus 설치 안내" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
@@ -1059,8 +1061,8 @@
 <ul>
 <li><strong>OS:</strong> macOS 12 Monterey 이상 (Apple Silicon 또는 Intel)</li>
 <li><strong>Docker:</strong> Docker Desktop 4.x+ 또는 <a href="https://orbstack.dev/">OrbStack</a> — 데몬이 실행 중이어야 함</li>
-<li><strong>Python:</strong> 3.12+ (없을 경우 <a href="https://astral.sh/uv"><code>uv</code></a> 로 자동 설치)</li>
-<li><strong>디스크:</strong> CLI 약 30 MB, Docker 이미지 풀 후 약 2 GB</li>
+<li><strong>호스트 도구:</strong> Python 3, curl, tar, sha256sum, setsid 및 기본 시스템 유틸리티 (Docker-free Linux 전용)</li>
+<li><strong>CLI 다운로드:</strong> 약 30 MB</li>
 <li><strong>메모리:</strong> 최소 4 GB, 권장 8 GB</li>
 </ul>
 <p><strong>특정 버전 고정:</strong></p>
@@ -1081,7 +1083,10 @@
 <p><strong>시스템 요구 사항:</strong></p>
 <ul>
 <li><strong>OS:</strong> glibc 2.31+ (Ubuntu 22.04, Debian 12, Fedora 39, Arch)</li>
-<li><strong>Docker:</strong> Docker Desktop 4.x+, <a href="https://orbstack.dev/">OrbStack</a>, 또는 헤드리스 Docker Engine — 데몬이 실행 중이어야 함</li>
+<li><strong>런타임:</strong> Docker Engine + Compose(권장) 또는 호환 Linux의 Docker-free PRoot</li>
+<li><strong>CPU:</strong> x86_64(amd64) 또는 ARM64(aarch64)</li>
+<li><strong>glibc:</strong> Docker는 2.31+, PRoot는 2.36+</li>
+<li><strong>디스크:</strong> Docker는 2 GB, PRoot 설치 및 업데이트에는 최소 5 GB의 여유 공간</li>
 <li><strong>Python:</strong> 3.12+ (없을 경우 <a href="https://astral.sh/uv"><code>uv</code></a> 로 자동 설치)</li>
 <li><strong>디스크:</strong> CLI 약 30 MB, Docker 이미지 풀 후 약 2 GB</li>
 <li><strong>메모리:</strong> 최소 4 GB, 권장 8 GB</li>
@@ -1128,39 +1133,45 @@
 <h2 id="_3">업그레이드</h2>
 <p>CLI는 자체적으로 제자리 업그레이드됩니다. <code>mcp.json</code>, <code>.env</code>, OAuth 토큰, Qdrant 인덱스는 보존됩니다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nimbus<span class="w"> </span>upgrade
-</code></pre></div>
-<p>특정 버전으로 업그레이드:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="sb">``</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Docker<span class="w"> </span>모드에서는<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span>로<span class="w"> </span>서비스<span class="w"> </span>이미지를<span class="w"> </span>업데이트하고<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span>로<span class="w"> </span>CLI<span class="w"> </span>바이너리를<span class="w"> </span>업데이트합니다.<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>--gateway<span class="sb">`</span>는<span class="w"> </span>둘<span class="w"> </span>다<span class="w"> </span>업데이트합니다.<span class="w"> </span>Docker가<span class="w"> </span>없는<span class="w"> </span>Linux에서는<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>또는<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span>가<span class="w"> </span>CLI,<span class="w"> </span>PRoot<span class="w"> </span>스크립트와<span class="w"> </span>서비스<span class="w"> </span>루트<span class="w"> </span>파일시스템을<span class="w"> </span>함께<span class="w"> </span>업데이트합니다.<span class="w"> </span>버전을<span class="w"> </span>지정하려면<span class="w"> </span><span class="sb">`</span>--version<span class="sb">`</span><span class="w"> </span>없이<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>v1.0.3<span class="sb">`</span>을<span class="w"> </span>사용하세요.<span class="sb">`</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>특정<span class="w"> </span>버전으로<span class="w"> </span>업그레이드:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">```</span>bash
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
 </code></pre></div>
 <hr />
 <h2 id="_4">제거</h2>
-<p>CLI, 게이트웨이, 로컬 Docker 스택, 설치 디렉터리를 한 번에 제거합니다.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>nimbus<span class="w"> </span>uninstall
+<p>CLI, 게이트웨이, 로컬 런타임과 설치 디렉터리를 한 번에 제거합니다.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>uninstall
 </code></pre></div>
-<p>재설치를 위해 설정 (<code>mcp.json</code>, <code>.env</code>, 토큰) 을 보존하려면 <code>--keep-config</code> 를 전달하세요.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nimbus<span class="w"> </span>uninstall<span class="w"> </span>--keep-config
-</code></pre></div>
+<p>Docker 모드에서 설정(<code>mcp.json</code>, <code>.env</code>, 토큰)을 보존해 재설치하려면 <code>--keep-config</code>를 사용하세요.</p>
+<p><code>bash
+nimbus uninstall --keep-config</code></p>
+<p>Docker-free Linux 모드에서는 <code>--keep-config</code>를 지원하지 않습니다. 대화형 터미널에서 확인을 요청한 뒤 Nimbus 디렉터리와 로컬 데이터를 모두 삭제합니다.</p>
 <hr />
 <h2 id="_5">설치되는 항목</h2>
 <p>설치 프로그램은 모든 것을 <code>~/.nimbus/</code> (또는 <code>NIMBUS_HOME</code> 을 설정한 경우 <code>$NIMBUS_HOME</code>) 아래에 작성합니다.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>~/.nimbus/
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>├── nimbus                # CLI shim
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>├── nimbus-gateway-*      # 컴파일된 게이트웨이 바이너리
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>├── mcp.json              # 서버 레지스트리
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>├── servers/              # 번들된 MCP 서버
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>├── .env                  # 로컬 설정 (OPENROUTER_API_KEY, QDRANT_URL, …)
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>└── logs/                 # 런타임 로그
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>~/.nimbus/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── nimbus                # CLI shim
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── nimbus-gateway-*      # 컴파일된 게이트웨이 바이너리
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>├── mcp.json              # 서버 레지스트리
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>├── servers/              # 번들된 MCP 서버
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>├── .env                  # 로컬 설정 (OPENROUTER_API_KEY, QDRANT_URL, …)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>└── logs/                 # 런타임 로그
 </code></pre></div>
 <p>또한 셸 설정 파일 (<code>~/.zshrc</code>, <code>~/.bashrc</code>, Windows에서는 <code>$PROFILE</code>) 에 <code>export NIMBUS_HOME</code> 과 <code>PATH</code> 를 추가해 새 셸에서도 <code>nimbus</code> 가 PATH에 잡히도록 합니다.</p>
 <hr />
 <h2 id="faq">FAQ</h2>
 <h3 id="apple-silicon-mac-arm64-not-found">Apple Silicon Mac에서 설치 프로그램이 "arm64 not found" 라고 합니다.</h3>
 <p>오래된 설치 프로그램의 메시지입니다. <code>nimbus upgrade</code> 로 최신 버전을 받거나, 스크립트를 직접 새로 받아 실행하세요.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
 </code></pre></div>
 <p>현재 설치 프로그램은 GitHub의 CDN 리디렉션을 따르고 아키텍처를 감지합니다. 자산이 실제로 누락된 경우에만 즉시 실패하며 어떤 자산이 문제인지 명확한 오류로 알려줍니다.</p>
 <h3 id="docker">Docker 없이 설치할 수 있나요?</h3>
-<p>아니요. Nimbus 는 실행 중인 Docker 데몬이 필요합니다 — 게이트웨이, Qdrant, Postgres, Redis, 번들된 MCP 서버가 모두 컨테이너에서 실행됩니다. macOS / Windows 에서는 Docker Desktop 또는 OrbStack 을, Linux 에서는 Docker Engine 을 사용하세요. Docker 에 접근할 수 없는 경우 <code>nimbus doctor</code> 가 알려줍니다.</p>
+<p>예, 호환되는 Linux 호스트에서는 가능합니다. Docker 실행 파일이 없으면 공식 설치 프로그램이 PRoot 런타임을 자동으로 선택합니다. Linux amd64/arm64, glibc 2.36 이상, 최소 5 GB의 여유 공간, ptrace가 허용된 호스트가 필요합니다. macOS와 Windows에서는 계속 Docker Desktop 또는 OrbStack이 필요합니다. PRoot는 호환성을 위한 런타임이며 Docker나 가상 머신과 동등한 보안 경계가 아닙니다.</p>
 <h3 id="_6">다운로드 크기는 얼마인가요?</h3>
 <p>CLI 타르볼은 압축 상태로 약 30 MB입니다. 첫 시작 시 가져오는 Docker 이미지로 추가로 약 2 GB (게이트웨이, Qdrant, Postgres, Redis, Playwright/Chromium) 가 추가됩니다.</p>
 <h3 id="oauth">OAuth 토큰은 어디에 저장되나요?</h3>

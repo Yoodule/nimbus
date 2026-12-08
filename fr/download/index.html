@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1027,11 +1027,13 @@
 </p>
 
 <div class="prereq-callout">
-<p><strong>Prérequis :</strong> Nimbus nécessite <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (ou <a href="https://orbstack.dev/" target="_blank">OrbStack</a> sur Mac) installé et <strong>en cours d'exécution</strong> avant l'installation. L'installation est gratuite et prend quelques minutes.</p>
+<p><strong>Prérequis d'exécution :</strong> Docker est recommandé et utilisé automatiquement lorsqu'il est disponible. Sur un hôte Linux compatible sans Docker, l'installateur sélectionne le runtime PRoot sans Docker. macOS et Windows nécessitent toujours Docker Desktop ou OrbStack.</p>
 <p><strong>Vérification rapide — exécutez ceci d'abord :</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>ps
 </code></pre></div>
-<p>Si vous voyez un tableau <code>CONTAINER ID</code> (ou une ligne « no containers »), Docker est opérationnel et vous pouvez continuer. Si vous voyez <code>Cannot connect to the Docker daemon</code>, lancez Docker Desktop (macOS / Windows) ou exécutez <code>sudo systemctl start docker</code> (Linux), puis réessayez.</p>
+<p>Si Docker n'est pas installé sous Linux, vous pouvez continuer sans lui. Si Docker est installé mais que le démon est arrêté, démarrez Docker ou sélectionnez explicitement PRoot :</p>
+<p><code>bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash</code></p>
 </div>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 12px; margin: 24px 0 16px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
   <iframe src="https://www.youtube.com/embed/7IWGp7vRJbA" title="Guide d'installation de Nimbus" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
@@ -1059,8 +1061,8 @@
 <ul>
 <li><strong>OS :</strong> macOS 12 Monterey ou ultérieur (Apple Silicon ou Intel)</li>
 <li><strong>Docker :</strong> Docker Desktop 4.x+ ou <a href="https://orbstack.dev/">OrbStack</a> — le démon doit être en cours d'exécution</li>
-<li><strong>Python :</strong> 3.12+ (installé automatiquement via <a href="https://astral.sh/uv"><code>uv</code></a> s'il est absent)</li>
-<li><strong>Disque :</strong> ~30 Mo pour le CLI, ~2 Go une fois les images Docker téléchargées</li>
+<li><strong>Outils hôte :</strong> Python 3, curl, tar, sha256sum, setsid et utilitaires système (Linux Docker-free uniquement)</li>
+<li><strong>Téléchargement du CLI :</strong> ~30 Mo.</li>
 <li><strong>RAM :</strong> 4 Go minimum, 8 Go recommandés</li>
 </ul>
 <p><strong>Épingler une version spécifique :</strong></p>
@@ -1081,7 +1083,10 @@
 <p><strong>Configuration requise :</strong></p>
 <ul>
 <li><strong>OS :</strong> glibc 2.31+ (Ubuntu 22.04, Debian 12, Fedora 39, Arch)</li>
-<li><strong>Docker :</strong> Docker Desktop 4.x+, <a href="https://orbstack.dev/">OrbStack</a>, ou un Docker Engine headless — le démon doit être en cours d'exécution</li>
+<li><strong>Runtime :</strong> Docker Engine + Compose (recommandé) ou PRoot sans Docker sur Linux compatible</li>
+<li><strong>CPU :</strong> x86_64 (amd64) ou ARM64 (aarch64)</li>
+<li><strong>glibc :</strong> 2.31+ pour Docker ; 2.36+ pour PRoot</li>
+<li><strong>Disque :</strong> 2 Go pour Docker ; au moins 5 Go libres pour l’installation et les mises à jour PRoot</li>
 <li><strong>Python :</strong> 3.12+ (installé automatiquement via <a href="https://astral.sh/uv"><code>uv</code></a> s'il est absent)</li>
 <li><strong>Disque :</strong> ~30 Mo pour le CLI, ~2 Go une fois les images Docker téléchargées</li>
 <li><strong>RAM :</strong> 4 Go minimum, 8 Go recommandés</li>
@@ -1128,39 +1133,45 @@
 <h2 id="mise-a-jour">Mise à jour</h2>
 <p>Le CLI se met à jour à sa place. Votre <code>mcp.json</code>, <code>.env</code>, vos tokens OAuth et l'index Qdrant sont conservés :</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nimbus<span class="w"> </span>upgrade
-</code></pre></div>
-<p>Pour mettre à jour vers une version spécifique :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="sb">``</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>En<span class="w"> </span>mode<span class="w"> </span>Docker,<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>actualise<span class="w"> </span>les<span class="w"> </span>images<span class="w"> </span>des<span class="w"> </span>services<span class="w"> </span>et<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>met<span class="w"> </span>à<span class="w"> </span>jour<span class="w"> </span>le<span class="w"> </span>binaire<span class="w"> </span>CLI.<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>--gateway<span class="sb">`</span><span class="w"> </span>met<span class="w"> </span>à<span class="w"> </span>jour<span class="w"> </span>les<span class="w"> </span>deux.<span class="w"> </span>Sous<span class="w"> </span>Linux<span class="w"> </span>sans<span class="w"> </span>Docker,<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>ou<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>actualise<span class="w"> </span>ensemble<span class="w"> </span>le<span class="w"> </span>CLI,<span class="w"> </span>les<span class="w"> </span>scripts<span class="w"> </span>PRoot<span class="w"> </span>et<span class="w"> </span>les<span class="w"> </span>systèmes<span class="w"> </span>de<span class="w"> </span>fichiers<span class="w"> </span>des<span class="w"> </span>services<span class="w"> </span><span class="p">;</span><span class="w"> </span>pour<span class="w"> </span>choisir<span class="w"> </span>une<span class="w"> </span>version,<span class="w"> </span>utilisez<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>v1.0.3<span class="sb">`</span><span class="w"> </span><span class="o">(</span>sans<span class="w"> </span><span class="sb">`</span>--version<span class="sb">`</span><span class="o">)</span>.<span class="sb">`</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>Pour<span class="w"> </span>mettre<span class="w"> </span>à<span class="w"> </span>jour<span class="w"> </span>vers<span class="w"> </span>une<span class="w"> </span>version<span class="w"> </span>spécifique<span class="w"> </span>:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">```</span>bash
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
 </code></pre></div>
 <hr />
 <h2 id="desinstallation">Désinstallation</h2>
-<p>Supprime le CLI, la passerelle, la pile Docker locale et le répertoire d'installation en une seule étape :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>nimbus<span class="w"> </span>uninstall
+<p>Supprime le CLI, la passerelle, le runtime local et le répertoire d'installation en une seule étape :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>uninstall
 </code></pre></div>
-<p>Si vous souhaitez conserver votre configuration (mcp.json, .env, tokens) en vue d'une réinstallation future, passez <code>--keep-config</code> :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nimbus<span class="w"> </span>uninstall<span class="w"> </span>--keep-config
-</code></pre></div>
+<p>En mode Docker, l'option <code>--keep-config</code> permet de conserver votre configuration (<code>mcp.json</code>, <code>.env</code> et les tokens) pour une réinstallation :</p>
+<p><code>bash
+nimbus uninstall --keep-config</code></p>
+<p>En mode Docker-free sous Linux, <code>--keep-config</code> n'est pas disponible. La commande demande confirmation dans les terminaux interactifs et supprime tout le répertoire Nimbus, y compris les données locales.</p>
 <hr />
 <h2 id="ce-qui-est-installe">Ce qui est installé</h2>
 <p>L'installateur écrit tout sous <code>~/.nimbus/</code> (ou <code>$NIMBUS_HOME</code> si vous le définissez) :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>~/.nimbus/
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>├── nimbus                # Shim du CLI
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>├── nimbus-gateway-*      # Binaire de la passerelle compilé
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>├── mcp.json              # Registre des serveurs
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>├── servers/              # Serveurs MCP inclus
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>├── .env                  # Configuration locale (OPENROUTER_API_KEY, QDRANT_URL, …)
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>└── logs/                 # Logs d'exécution
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>~/.nimbus/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── nimbus                # Shim du CLI
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── nimbus-gateway-*      # Binaire de la passerelle compilé
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>├── mcp.json              # Registre des serveurs
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>├── servers/              # Serveurs MCP inclus
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>├── .env                  # Configuration locale (OPENROUTER_API_KEY, QDRANT_URL, …)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>└── logs/                 # Logs d'exécution
 </code></pre></div>
 <p>Il ajoute également <code>export NIMBUS_HOME</code> et <code>PATH</code> à votre fichier de configuration shell (<code>~/.zshrc</code>, <code>~/.bashrc</code> ou <code>$PROFILE</code> sous Windows) pour que <code>nimbus</code> soit dans votre PATH dans les nouveaux shells.</p>
 <hr />
 <h2 id="faq">FAQ</h2>
 <h3 id="linstallateur-affiche-arm64-not-found-sur-mon-mac-apple-silicon">L'installateur affiche « arm64 not found » sur mon Mac Apple Silicon.</h3>
 <p>Ce message provient d'un installateur obsolète. Lancez <code>nimbus upgrade</code> pour récupérer la dernière version, ou récupérez directement une copie récente du script :</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
 </code></pre></div>
 <p>L'installateur actuel suit la redirection CDN de GitHub, détecte votre architecture et échoue rapidement avec un message d'erreur actionnable si l'asset manque réellement.</p>
 <h3 id="puis-je-installer-sur-une-machine-sans-docker">Puis-je installer sur une machine sans Docker ?</h3>
-<p>Non. Nimbus nécessite un daemon Docker en cours d'exécution — la passerelle, Qdrant, Postgres, Redis et les serveurs MCP inclus s'exécutent tous en conteneurs. Sur macOS / Windows utilisez Docker Desktop ou OrbStack ; sur Linux utilisez Docker Engine. <code>nimbus doctor</code> vous indiquera si Docker n'est pas joignable.</p>
+<p>Oui, sur les hôtes Linux compatibles. L'installateur officiel sélectionne automatiquement le runtime PRoot lorsque Docker n'est pas installé. Il prend en charge Linux amd64/arm64, glibc 2.36+, au moins 5 Go d'espace libre et les hôtes autorisant ptrace. macOS et Windows nécessitent toujours Docker Desktop ou OrbStack. PRoot est un mécanisme de compatibilité, pas une frontière de sécurité équivalente à Docker ou à une machine virtuelle.</p>
 <h3 id="quelle-est-la-taille-du-telechargement">Quelle est la taille du téléchargement ?</h3>
 <p>L'archive du CLI pèse environ 30 Mo compressés. Les images Docker récupérées au premier démarrage ajoutent environ 2 Go (passerelle, Qdrant, Postgres, Redis, Playwright/Chromium).</p>
 <h3 id="ou-sont-stockes-mes-tokens-oauth">Où sont stockés mes tokens OAuth ?</h3>

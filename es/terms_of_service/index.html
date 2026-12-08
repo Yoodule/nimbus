@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -892,7 +892,7 @@ version controls.</p>
 <h2 id="1-description-of-software-architecture">1. Description of Software &amp; Architecture</h2>
 <p>Nimbus is an orchestration suite designed to run local and remote Model Context Protocol (MCP) servers, databases, and dashboard environments.</p>
 <ul>
-<li><strong>Containerized Isolation:</strong> The Software runs containerized on your local host machine using Docker. Apart from explicitly mapped data directories (such as <code>~/.nimbus</code> or local repository folders for session storage, Qdrant indexes, and PostgreSQL data), the Software is isolated from your host operating system and host files.</li>
+<li><strong>Runtime isolation:</strong> The Docker runtime uses local Docker containers and mapped data directories. The Docker-free Linux runtime uses PRoot for compatibility, but PRoot is not a security boundary equivalent to Docker namespaces or a virtual machine. Users must not rely on PRoot to isolate mutually untrusted workloads. In either mode, explicitly mapped Nimbus data directories remain under the user's control.</li>
 <li><strong>Open-Source &amp; Source-Available Components:</strong> The core gateway and associated CLI are licensed under our project license (see <code>LICENSE</code> in the root repository).</li>
 </ul>
 <h2 id="2-onboarding-registration-telemetry">2. Onboarding &amp; Registration Telemetry</h2>

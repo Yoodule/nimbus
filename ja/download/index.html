@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1027,11 +1027,13 @@
 </p>
 
 <div class="prereq-callout">
-<p><strong>前提条件:</strong> Nimbus のインストール前に <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a> (Mac の場合は <a href="https://orbstack.dev/" target="_blank">OrbStack</a>) がインストールされ、<strong>実行中</strong> である必要があります。インストールは無料で、数分で完了します。</p>
+<p><strong>実行環境:</strong> Docker が利用可能な場合は Docker を推奨し、自動的に使用します。Docker のない対応 Linux ホストでは、インストーラーが Docker 不要の PRoot ランタイムを選択します。macOS と Windows では引き続き Docker Desktop または OrbStack が必要です。</p>
 <p><strong>クイックチェック — まずこれを実行:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>ps
 </code></pre></div>
-<p><code>CONTAINER ID</code> の表 (または「no containers」の行) が表示されれば Docker は起動済みで、そのまま進められます。<code>Cannot connect to the Docker daemon</code> と表示された場合は Docker Desktop (macOS / Windows) を起動するか、Linux では <code>sudo systemctl start docker</code> を実行してから再試行してください。</p>
+<p>Linux に Docker がインストールされていない場合は、そのまま続行できます。Docker はインストール済みでもデーモンが停止している場合は、Docker を起動するか PRoot を明示的に選択してください：</p>
+<p><code>bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash</code></p>
 </div>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 12px; margin: 24px 0 16px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
   <iframe src="https://www.youtube.com/embed/7IWGp7vRJbA" title="Nimbus インストール解説" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
@@ -1059,8 +1061,8 @@
 <ul>
 <li><strong>OS:</strong> macOS 12 Monterey 以降 (Apple Silicon または Intel)</li>
 <li><strong>Docker:</strong> Docker Desktop 4.x+ または <a href="https://orbstack.dev/">OrbStack</a> — デーモンが実行中であること</li>
-<li><strong>Python:</strong> 3.12+ (未インストールの場合は <a href="https://astral.sh/uv"><code>uv</code></a> 経由で自動インストール)</li>
-<li><strong>ディスク:</strong> CLI 用に約 30 MB、Docker イメージ取得後は約 2 GB</li>
+<li><strong>ホストツール:</strong> Python 3、curl、tar、sha256sum、setsid、標準コアユーティリティ（Docker-free Linux のみ）</li>
+<li><strong>CLI ダウンロード:</strong> 約 30 MB</li>
 <li><strong>RAM:</strong> 最低 4 GB、推奨 8 GB</li>
 </ul>
 <p><strong>特定バージョンを指定:</strong></p>
@@ -1081,7 +1083,10 @@
 <p><strong>システム要件:</strong></p>
 <ul>
 <li><strong>OS:</strong> glibc 2.31+ (Ubuntu 22.04、Debian 12、Fedora 39、Arch)</li>
-<li><strong>Docker:</strong> Docker Desktop 4.x+、<a href="https://orbstack.dev/">OrbStack</a>、またはヘッドレスの Docker Engine — デーモンが実行中であること</li>
+<li><strong>ランタイム:</strong> Docker Engine + Compose (推奨)、または対応 Linux で Docker 不要の PRoot</li>
+<li><strong>CPU:</strong> x86_64 (amd64) または ARM64 (aarch64)</li>
+<li><strong>glibc:</strong> Docker は 2.31 以上、PRoot は 2.36 以上</li>
+<li><strong>ディスク:</strong> Docker は 2 GB、PRoot のインストールと更新には 5 GB 以上の空き容量</li>
 <li><strong>Python:</strong> 3.12+ (未インストールの場合は <a href="https://astral.sh/uv"><code>uv</code></a> 経由で自動インストール)</li>
 <li><strong>ディスク:</strong> CLI 用に約 30 MB、Docker イメージ取得後は約 2 GB</li>
 <li><strong>RAM:</strong> 最低 4 GB、推奨 8 GB</li>
@@ -1128,39 +1133,45 @@
 <h2 id="_3">アップグレード</h2>
 <p>CLI はその場で自身をアップグレードします。<code>mcp.json</code>、<code>.env</code>、OAuth トークン、Qdrant インデックスは保持されます:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nimbus<span class="w"> </span>upgrade
-</code></pre></div>
-<p>特定のバージョンにアップグレードするには:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="sb">``</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Docker<span class="w"> </span>モードでは、<span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>でサービスイメージを更新し、<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>で<span class="w"> </span>CLI<span class="w"> </span>バイナリを更新します。<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>--gateway<span class="sb">`</span><span class="w"> </span>は両方を更新します。Docker<span class="w"> </span>のない<span class="w"> </span>Linux<span class="w"> </span>では、<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>または<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>が<span class="w"> </span>CLI、PRoot<span class="w"> </span>スクリプト、サービスのルートファイルシステムをまとめて更新します。バージョンを指定する場合は<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>v1.0.3<span class="sb">`</span><span class="w"> </span>を使用します（<span class="sb">`</span>--version<span class="sb">`</span><span class="w"> </span>は付けません）。<span class="sb">`</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>特定のバージョンにアップグレードするには:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">```</span>bash
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
 </code></pre></div>
 <hr />
 <h2 id="_4">アンインストール</h2>
-<p>CLI、ゲートウェイ、ローカルの Docker スタック、インストールディレクトリを 1 ステップで削除します:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>nimbus<span class="w"> </span>uninstall
+<p>CLI、ゲートウェイ、ローカルランタイム、インストールディレクトリを 1 ステップで削除します：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>uninstall
 </code></pre></div>
-<p>将来的に再インストールするため、設定 (mcp.json、.env、トークン) を残しておきたい場合は <code>--keep-config</code> を指定してください:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nimbus<span class="w"> </span>uninstall<span class="w"> </span>--keep-config
-</code></pre></div>
+<p>Docker モードで設定（<code>mcp.json</code>、<code>.env</code>、トークン）を残して再インストールするには、<code>--keep-config</code> を指定します：</p>
+<p><code>bash
+nimbus uninstall --keep-config</code></p>
+<p>Docker-free Linux モードでは <code>--keep-config</code> はサポートされません。対話型ターミナルでは確認を求め、その後 Nimbus ディレクトリ全体とローカルデータを削除します。</p>
 <hr />
 <h2 id="_5">インストールされるもの</h2>
 <p>インストーラーはすべてを <code>~/.nimbus/</code> (または設定した <code>$NIMBUS_HOME</code>) の下に書き込みます:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>~/.nimbus/
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>├── nimbus                # CLI シム
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>├── nimbus-gateway-*      # コンパイル済みゲートウェイバイナリ
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>├── mcp.json              # サーバーレジストリ
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>├── servers/              # 同梱の MCP サーバー
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>├── .env                  # ローカル設定 (OPENROUTER_API_KEY、QDRANT_URL、…)
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>└── logs/                 # 実行ログ
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>~/.nimbus/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── nimbus                # CLI シム
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── nimbus-gateway-*      # コンパイル済みゲートウェイバイナリ
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>├── mcp.json              # サーバーレジストリ
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>├── servers/              # 同梱の MCP サーバー
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>├── .env                  # ローカル設定 (OPENROUTER_API_KEY、QDRANT_URL、…)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>└── logs/                 # 実行ログ
 </code></pre></div>
 <p>さらに <code>export NIMBUS_HOME</code> と <code>PATH</code> をシェル設定ファイル (<code>~/.zshrc</code>、<code>~/.bashrc</code>、Windows の <code>$PROFILE</code>) に追加し、新しいシェルでも <code>nimbus</code> が PATH に含まれるようにします。</p>
 <hr />
 <h2 id="faq">FAQ</h2>
 <h3 id="apple-silicon-mac-arm64-not-found">Apple Silicon Mac で「arm64 not found」と表示される。</h3>
 <p>そのメッセージは古いインストーラーによるものです。<code>nimbus upgrade</code> を実行して最新版を取得するか、インストールスクリプトを直接ダウンロードしてください:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
 </code></pre></div>
 <p>現在のインストーラーは GitHub の CDN リダイレクトに従い、アーキテクチャを検出し、アセットが本当に欠落している場合は分かりやすいエラーで迅速に失敗します。</p>
 <h3 id="docker">Docker がないマシンにもインストールできますか?</h3>
-<p>いいえ。Nimbus には動作中の Docker デーモンが必要です — ゲートウェイ、Qdrant、Postgres、Redis、バンドルされた MCP サーバーはすべてコンテナで動作します。macOS / Windows では Docker Desktop または OrbStack を使用し、Linux では Docker Engine を使用してください。Docker に到達できない場合は <code>nimbus doctor</code> がその旨を伝えます。</p>
+<p>はい。対応する Linux ホストで利用できます。Docker 実行ファイルがない場合、公式インストーラーは PRoot ランタイムを自動選択します。Linux amd64/arm64、glibc 2.36 以上、5 GB 以上の空き容量、ptrace が許可されたホストが必要です。macOS と Windows では引き続き Docker Desktop または OrbStack が必要です。PRoot は互換性のための仕組みであり、Docker や仮想マシンと同等のセキュリティ境界ではありません。</p>
 <h3 id="_6">ダウンロードサイズはどれくらいですか?</h3>
 <p>CLI の tarball は圧縮状態で約 30 MB です。初回起動時にプルされる Docker イメージでさらに約 2 GB (ゲートウェイ、Qdrant、Postgres、Redis、Playwright/Chromium) 追加されます。</p>
 <h3 id="oauth">OAuth トークンはどこに保存されますか?</h3>

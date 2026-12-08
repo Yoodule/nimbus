@@ -7,6 +7,58 @@ set -e
 
 REPO="Yoodule/nimbus"
 INSTALL_DIR="${NIMBUS_HOME:-$HOME/.nimbus}"
+NIMBUS_RUNTIME="${NIMBUS_RUNTIME:-auto}"
+NIMBUS_NO_AUTO_START=0
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --runtime)
+            shift
+            [ "$#" -gt 0 ] || { echo "Error: --runtime requires auto, docker or proot." >&2; exit 2; }
+            NIMBUS_RUNTIME="$1"
+            ;;
+        --runtime=*)
+            NIMBUS_RUNTIME="${1#*=}"
+            ;;
+        --no-auto-start)
+            NIMBUS_NO_AUTO_START=1
+            ;;
+        --help|-h)
+            cat <<'USAGE'
+Nimbus installer
+
+Usage:
+  curl -fsSL https://nimbus.yoodule.com/install.sh | bash
+  curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash
+  curl -fsSL https://nimbus.yoodule.com/install.sh | bash -s -- --runtime docker
+  curl -fsSL https://nimbus.yoodule.com/install.sh | bash -s -- --no-auto-start
+
+Options:
+  --runtime auto|docker|proot  Select the runtime (default: auto).
+  --no-auto-start              Install without prompting to start Nimbus.
+
+Runtime selection:
+  auto    Use Docker when installed; on Linux without Docker, use PRoot.
+  docker  Force the existing Docker installation.
+  proot   Force the Linux Docker-free runtime (Linux only).
+USAGE
+            exit 0
+            ;;
+        *)
+            echo "Error: unknown installer option '$1'." >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
+case "$NIMBUS_RUNTIME" in
+    auto|docker|proot) ;;
+    *)
+        echo "Error: unsupported NIMBUS_RUNTIME '$NIMBUS_RUNTIME' (use auto, docker or proot)." >&2
+        exit 2
+        ;;
+esac
 
 # --- Test-only sourceable mode --------------------------------
 # `NIMBUS_INSTALL_SOURCE_ONLY=1` is a no-op install path used by
@@ -222,14 +274,15 @@ refresh_all_compose_pins() {
 #      warning. Values:
 #         - "yes"        — docker binary present, daemon reachable
 #         - "no-binary"  — docker not on PATH (or exit 127)
-#         - "no-daemon"  — docker present, daemon unreachable
+#         - "no-compose" — docker present, Compose v2 plugin missing
+#         - "no-daemon"  — docker + Compose present, daemon unreachable
 #   3. The function is SILENT on stdout/stderr — the warning
 #      copy lives in the install pipeline, not here, so the
 #      function stays a small black-box predicate.
 #   4. Test override: NIMBUS_TESTS_DOCKER_CMD replaces the
-#      real `docker compose version` invocation so the bats
-#      tests can exercise every path without ever touching
-#      the real docker binary. Mirrors the pattern of
+#      docker executable so tests can simulate Compose and
+#      daemon health without touching the real docker binary.
+#      Mirrors the pattern of
 #      NIMBUS_TESTS_GHCR_DIGEST_CMD above.
 check_docker() {
     # Default to unset so the verdict is always defined.
@@ -246,8 +299,8 @@ check_docker() {
     #   - `command -v` exits 1 when the binary is absent
     #   - `command -v` exits 0 when the binary is on PATH
     # We probe with `command -v` FIRST (cheap, no docker
-    # side-effects) and only run the full `compose version`
-    # when we know the binary is present. This collapses the
+    # side-effects) and only run Compose/daemon checks when
+    # we know the binary is present. This collapses the
     # "command not found" 127 case to the same verdict as a
     # missing binary so the install pipeline doesn't have to
     # distinguish 1 from 127.
@@ -256,17 +309,80 @@ check_docker() {
         return 0
     fi
 
-    # Binary present. Run `docker compose version` and
-    # classify the result. We redirect both stdout and
-    # stderr to /dev/null because the function is silent
-    # (warning copy lives in the install pipeline).
+    # Check the Compose v2 plugin separately from daemon health.
+    # The compose version command does not require a running daemon.
+    local compose_status=0
     if "$docker_cmd" compose version >/dev/null 2>&1; then
+        :
+    else
+        compose_status=$?
+    fi
+    if [ "$compose_status" -eq 127 ]; then
+        NIMBUS_DOCKER_OK="no-binary"
+        return 0
+    elif [ "$compose_status" -ne 0 ]; then
+        NIMBUS_DOCKER_OK="no-compose"
+        return 0
+    fi
+
+    # Check the daemon only after confirming that Compose is installed.
+    local daemon_status=0
+    if "$docker_cmd" info >/dev/null 2>&1; then
+        :
+    else
+        daemon_status=$?
+    fi
+    if [ "$daemon_status" -eq 0 ]; then
         NIMBUS_DOCKER_OK="yes"
+    elif [ "$daemon_status" -eq 127 ]; then
+        NIMBUS_DOCKER_OK="no-binary"
     else
         NIMBUS_DOCKER_OK="no-daemon"
     fi
 
     return 0
+}
+
+# Resolve the requested runtime without silently switching away from a
+# configured Docker installation whose daemon is merely stopped.
+select_runtime() {
+    NIMBUS_SELECTED_RUNTIME=docker
+    if [ "$NIMBUS_RUNTIME" = "proot" ]; then
+        if [ "$OS" = "linux" ]; then
+            NIMBUS_SELECTED_RUNTIME=proot
+        else
+            NIMBUS_SELECTED_RUNTIME=unsupported
+        fi
+    elif [ "$NIMBUS_RUNTIME" = "auto" ] && [ "$OS" = "linux" ] && [ "$NIMBUS_DOCKER_OK" = "no-binary" ]; then
+        NIMBUS_SELECTED_RUNTIME=proot
+    fi
+}
+
+
+# Resolve the CLI filename from the archive itself, never from stale files in
+# an existing install directory. Current releases ship ./nimbus (or ./nimbus.exe).
+resolve_binary_name() {
+    local archive="$1"
+    local contents expected fallback
+    contents=$(tar -tzf "$archive") || return 1
+    expected="nimbus-$OS-$ARCH$EXE_EXT"
+    fallback="nimbus$EXE_EXT"
+    if printf '%s\n' "$contents" | grep -Fxq "./$expected" ||
+       printf '%s\n' "$contents" | grep -Fxq "$expected"; then
+        BINARY_NAME="$expected"
+    elif printf '%s\n' "$contents" | grep -Fxq "./$fallback" ||
+         printf '%s\n' "$contents" | grep -Fxq "$fallback"; then
+        BINARY_NAME="$fallback"
+    else
+        return 1
+    fi
+}
+
+ensure_cli_entrypoint() {
+    if [ "$NIMBUS_ROOTLESS_ACTIVE" != "1" ] && [ "$OS" != "windows" ] && [ "$BINARY_NAME" != "nimbus" ]; then
+        ln -sf "$BINARY_NAME" "$INSTALL_DIR/nimbus"
+        FINAL_BINARY=nimbus
+    fi
 }
 
 # Real early-exit for source-only mode. Must come AFTER the
@@ -489,17 +605,28 @@ printf "  Fetching latest release... "
     # baked in at compile time — that's the right place for the
     # second line of defense.
 
+    # Stop an existing Docker-free stack before replacing its runtime files.
+    # Persistent data is retained; only managed services are stopped.
+    if [ -x "$INSTALL_DIR/nimbus" ] && head -c 128 "$INSTALL_DIR/nimbus" | grep -Fq "Nimbus Docker-free runtime shim"; then
+        echo "  Stopping the existing Docker-free Nimbus stack before updating..."
+        if ! "$INSTALL_DIR/nimbus" stop; then
+            echo "Error: could not stop the existing Docker-free Nimbus stack; update aborted." >&2
+            exit 1
+        fi
+    fi
+
     # 4. Extracting
     printf "  Installing Nimbus... "
+    if ! resolve_binary_name "$TMP_FILE"; then
+        echo "Error: release archive does not contain a Nimbus CLI binary for $OS/$ARCH." >&2
+        exit 1
+    fi
     if ! tar -xzf "$TMP_FILE" -C "$INSTALL_DIR"; then
-        echo -e "\n  ${BOLD}Error:${NC} Extraction failed."
+        echo "Error: release archive extraction failed." >&2
         exit 1
     fi
     rm -rf "$TMP_DIR"
-    echo -e "${BLUE}Success${NC}"
-
-    BINARY_NAME="nimbus-$OS-$ARCH"
-    [ ! -f "$INSTALL_DIR/$BINARY_NAME" ] && BINARY_NAME="nimbus"
+    echo "Success"
 
     # 4.1 Refresh the OCI digest pin in the extracted compose.yaml.
     # The release tarball's compose.yaml carries
@@ -640,6 +767,8 @@ NIMBUS_SIGN_UP_MODE=first_user_only
 
 # --- Structural defaults (runtime needs these) ---
 GATEWAY_PORT=8088
+# Gateway HTTP auth: required (secure default) | log | off
+GATEWAY_AUTH_MODE=required
 QDRANT_URL=http://qdrant:6333
 NIMBUS_DOMAIN=localhost
 NIMBUS_GATEWAY_URL=http://localhost:8088/mcp
@@ -724,52 +853,93 @@ fi
 echo ""
 echo -e "  ${BOLD}Nimbus is ready to go.${NC}"
 
-# Docker pre-flight. `nimbus start` shells out to `docker compose`
-# (compose_up.rs:run at line 59) and bails with a cold error if the
-# daemon isn't reachable. We probe here so the user sees a friendly
-# fix-URL while they're still in the terminal, not after they close
-# the installer and try to start tomorrow. Warn-only: this never
-# `exit 1`s. A headless user with no Docker should still land in a
-# CLI-only state. See `check_docker` above for the verdict contract.
+# Runtime selection. Docker remains the preferred path. On Linux, automatic
+# mode selects the Docker-free runtime only when the Docker executable is
+# absent; a present but stopped daemon remains a Docker setup to repair.
 check_docker
-if [ "$NIMBUS_DOCKER_OK" = "no-binary" ]; then
-    echo ""
-    echo -e "  ${YELLOW}⚠  Docker not found.${NC} Nimbus runs its gateway + MCP stack inside"
-    echo "  Docker containers, so Docker must be installed before"
-    echo "  \`nimbus start\` will work."
-    echo ""
-    if [ "$OS" = "darwin" ]; then
-        echo "  Install Docker Desktop:"
-        echo "    https://www.docker.com/products/docker-desktop/"
-        echo "  (or: brew install --cask docker)"
-    elif [ "$OS" = "linux" ]; then
-        echo "  Install Docker Engine:"
-        echo "    https://docs.docker.com/engine/install/"
-        echo "  (or: curl -fsSL https://get.docker.com | sh)"
+select_runtime
+NIMBUS_ROOTLESS_ACTIVE=0
+
+if [ "$NIMBUS_SELECTED_RUNTIME" = "unsupported" ]; then
+    echo "Error: the Docker-free PRoot runtime currently supports Linux only." >&2
+    exit 1
+fi
+
+if [ "$NIMBUS_SELECTED_RUNTIME" = "proot" ]; then
+    if [ ! -f "$INSTALL_DIR/rootless/setup.sh" ] || [ ! -x "$INSTALL_DIR/rootless/nimbus" ]; then
+        echo ""
+        echo -e "  ${RED}Docker-free runtime is missing from this release archive.${NC}"
+        echo "  Install a Nimbus release that includes the Linux PRoot runtime, or use Docker."
+        exit 1
     fi
+
     echo ""
-    echo "  You can continue with the install — \`nimbus start\` will"
-    echo "  remind you if Docker is still missing."
+    echo "  Docker not selected. Preparing the Linux Docker-free runtime..."
+    echo "  Security note: PRoot is not a security boundary like Docker or a VM."
+    echo "  Use this mode only for trusted workloads; do not rely on it to isolate untrusted tenants."
+    mkdir -p "$INSTALL_DIR/runtime" "$INSTALL_DIR/release"
+    rm -rf "$INSTALL_DIR/runtime/rootless"
+    mv "$INSTALL_DIR/rootless" "$INSTALL_DIR/runtime/rootless"
+    [ -s "$INSTALL_DIR/compose.yaml" ] && cp -f "$INSTALL_DIR/compose.yaml" "$INSTALL_DIR/release/compose.yaml"
+    [ -s "$INSTALL_DIR/mcp.json" ] && cp -f "$INSTALL_DIR/mcp.json" "$INSTALL_DIR/release/mcp.json"
+
+    # The release tarball stores the compiled CLI as ./nimbus. Preserve it
+    # under the architecture-specific name before installing the runtime shim.
+    if [ "$BINARY_NAME" = "nimbus" ] && [ -f "$INSTALL_DIR/nimbus" ]; then
+        mv -f "$INSTALL_DIR/nimbus" "$INSTALL_DIR/nimbus-linux-$ARCH"
+    fi
+    cp -f "$INSTALL_DIR/runtime/rootless/nimbus" "$INSTALL_DIR/nimbus"
+    chmod 0755 "$INSTALL_DIR/nimbus"
+
+    export NIMBUS_HOME="$INSTALL_DIR"
+    export NIMBUS_BOX_HOME="$INSTALL_DIR"
+    export NIMBUS_VERSION
+    export NIMBUS_FORCE=1
+    export NIMBUS_UPDATE_IN_PROGRESS=1
+    "$INSTALL_DIR/runtime/rootless/setup.sh"
+
+    FINAL_BINARY=nimbus
+    NIMBUS_ROOTLESS_ACTIVE=1
+    echo ""
+    echo -e "  ${GREEN}Docker-free runtime installed successfully.${NC}"
+elif [ "$NIMBUS_DOCKER_OK" = "no-binary" ]; then
+    echo ""
+    echo -e "  ${YELLOW}⚠  Docker not found.${NC} Docker was explicitly selected."
+    echo "  Nimbus is installed, but 'nimbus start' needs Docker."
+    echo "  Install Docker or rerun with NIMBUS_RUNTIME=proot on a supported Linux host."
+elif [ "$NIMBUS_DOCKER_OK" = "no-compose" ]; then
+    echo ""
+    echo "Docker is installed but the Compose v2 plugin is missing."
+    echo "Install the Docker Compose plugin, or rerun with NIMBUS_RUNTIME=proot on supported Linux."
 elif [ "$NIMBUS_DOCKER_OK" = "no-daemon" ]; then
     echo ""
-    echo -e "  ${YELLOW}⚠  Docker is installed but the daemon isn't running.${NC}"
-    echo "  \`nimbus start\` needs the Docker daemon to be up."
-    echo ""
+    echo -e "  ${YELLOW}⚠  Docker is installed, but its daemon is unreachable or access is denied.${NC}"
+    echo "  Start Docker, then run 'nimbus start'."
     if [ "$OS" = "darwin" ]; then
-        echo "  Start Docker Desktop:"
         echo "    open -a Docker"
     elif [ "$OS" = "linux" ]; then
-        echo "  Start the daemon:"
         echo "    sudo systemctl start docker"
     fi
-    echo ""
 fi
+
+ensure_cli_entrypoint
+
+if [ "$NIMBUS_ROOTLESS_ACTIVE" != "1" ] && [ -f "$INSTALL_DIR/nimbus" ] && grep -q '^# Nimbus Docker-free runtime shim' "$INSTALL_DIR/nimbus"; then
+    rm -f "$INSTALL_DIR/nimbus"
+fi
+
 echo ""
-echo -e "  ${CYAN}Three ways to use Nimbus:${NC}"
-echo -e "  ${CYAN}  1.${NC} Just the gateway (headless, MCP-only): run ${BOLD}nimbus start${NC} and say ${BOLD}N${NC} to the dashboard and desktop prompts."
-echo -e "  ${CYAN}  2.${NC} Gateway + Dashboard: run ${BOLD}nimbus start${NC} and accept the dashboard prompt, but decline the desktop."
-echo -e "  ${CYAN}  3.${NC} Full stack (including Desktop): run ${BOLD}nimbus start${NC} and accept both prompts."
-echo -e "  ${CYAN}Re-run later with: ${BOLD}nimbus dashboard install${NC} (or ${BOLD}nimbus dashboard uninstall${NC} to remove)."
+if [ "$NIMBUS_ROOTLESS_ACTIVE" = "1" ]; then
+    echo -e "  ${CYAN}Docker-free commands:${NC} ${BOLD}nimbus start${NC}, ${BOLD}nimbus stop${NC}, ${BOLD}nimbus status${NC}, ${BOLD}nimbus update${NC}"
+    echo "  Dashboard: http://localhost:3000"
+    echo "  Gateway:   http://localhost:8088/mcp"
+else
+    echo -e "  ${CYAN}Three ways to use Nimbus:${NC}"
+    echo -e "  ${CYAN}  1.${NC} Just the gateway (headless, MCP-only): run ${BOLD}nimbus start${NC} and say ${BOLD}N${NC} to the dashboard and desktop prompts."
+    echo -e "  ${CYAN}  2.${NC} Gateway + Dashboard: run ${BOLD}nimbus start${NC} and accept the dashboard prompt, but decline the desktop."
+    echo -e "  ${CYAN}  3.${NC} Full stack (including Desktop): run ${BOLD}nimbus start${NC} and accept both prompts."
+    echo -e "  ${CYAN}Re-run later with: ${BOLD}nimbus dashboard install${NC} (or ${BOLD}nimbus dashboard uninstall${NC} to remove)."
+fi
 echo ""
 
 # 6. Auto-start option
@@ -781,7 +951,7 @@ echo ""
 # shell-config block, so a test that just wants to assert the
 # install completed can do so without ever answering a prompt.
 SHOULD_START="n"
-if [ "${1:-}" != "--no-auto-start" ]; then
+if [ "$NIMBUS_NO_AUTO_START" != "1" ]; then
     if [ -t 0 ]; then
         read -p "  Would you like to start Nimbus now? (y/N) " -n 1 -r REPLY
         echo

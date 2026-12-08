@@ -35,7 +35,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -1027,11 +1027,13 @@
 </p>
 
 <div class="prereq-callout">
-<p><strong>前置条件:</strong> 安装 Nimbus 前,需要先安装并<strong>运行</strong> <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a>(Mac 上也可以使用 <a href="https://orbstack.dev/" target="_blank">OrbStack</a>)。安装免费,只需几分钟。</p>
+<p><strong>运行环境:</strong> 推荐使用 Docker，检测到可用时安装程序会自动使用。对于没有 Docker 的兼容 Linux 主机，安装程序会选择 Docker-free PRoot 运行时。macOS 和 Windows 仍需要 Docker Desktop 或 OrbStack。</p>
 <p><strong>快速检查 —— 请先运行以下命令:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>ps
 </code></pre></div>
-<p>如果看到 <code>CONTAINER ID</code> 表格(或一行"no containers"),说明 Docker 已启动,可以继续。如果看到 <code>Cannot connect to the Docker daemon</code>,请启动 Docker Desktop(macOS / Windows)或执行 <code>sudo systemctl start docker</code>(Linux)后重试。</p>
+<p>如果 Linux 上没有安装 Docker，可以直接继续安装。如果已安装 Docker 但守护进程未运行，请启动 Docker，或明确选择 PRoot：</p>
+<p><code>bash
+curl -fsSL https://nimbus.yoodule.com/install.sh | NIMBUS_RUNTIME=proot bash</code></p>
 </div>
 <div class="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 12px; margin: 24px 0 16px 0; box-shadow: 0 4px 20px rgba(0,0,0,0.35);">
   <iframe src="https://www.youtube.com/embed/7IWGp7vRJbA" title="Nimbus 安装讲解" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"></iframe>
@@ -1059,8 +1061,8 @@
 <ul>
 <li><strong>操作系统:</strong> macOS 12 Monterey 或更高版本(Apple Silicon 或 Intel)</li>
 <li><strong>Docker:</strong> Docker Desktop 4.x+ 或 <a href="https://orbstack.dev/">OrbStack</a> —— 守护进程必须处于运行状态</li>
-<li><strong>Python:</strong> 3.12+(如果未安装,会通过 <a href="https://astral.sh/uv"><code>uv</code></a> 自动安装)</li>
-<li><strong>磁盘:</strong> CLI 约需 30 MB,拉取 Docker 镜像后约 2 GB</li>
+<li><strong>主机工具:</strong> Python 3、curl、tar、sha256sum、setsid 和标准核心工具（仅 Docker-free Linux）</li>
+<li><strong>CLI 下载:</strong> 约 30 MB</li>
 <li><strong>内存:</strong> 最低 4 GB,推荐 8 GB</li>
 </ul>
 <p><strong>固定到特定版本:</strong></p>
@@ -1081,7 +1083,10 @@
 <p><strong>系统要求:</strong></p>
 <ul>
 <li><strong>操作系统:</strong> glibc 2.31+(Ubuntu 22.04、Debian 12、Fedora 39、Arch)</li>
-<li><strong>Docker:</strong> Docker Desktop 4.x+、<a href="https://orbstack.dev/">OrbStack</a>,或无头 Docker Engine —— 守护进程必须处于运行状态</li>
+<li><strong>运行时:</strong> 推荐 Docker Engine + Compose；兼容 Linux 也可使用 Docker-free PRoot</li>
+<li><strong>CPU:</strong> x86_64 (amd64) 或 ARM64 (aarch64)</li>
+<li><strong>glibc:</strong> Docker 模式 2.31+；PRoot 模式 2.36+</li>
+<li><strong>磁盘:</strong> Docker 模式 2 GB；PRoot 安装和更新至少预留 5 GB</li>
 <li><strong>Python:</strong> 3.12+(如果未安装,会通过 <a href="https://astral.sh/uv"><code>uv</code></a> 自动安装)</li>
 <li><strong>磁盘:</strong> CLI 约需 30 MB,拉取 Docker 镜像后约 2 GB</li>
 <li><strong>内存:</strong> 最低 4 GB,推荐 8 GB</li>
@@ -1128,39 +1133,45 @@
 <h2 id="_3">升级</h2>
 <p>CLI 会原地升级自身。<code>mcp.json</code>、<code>.env</code>、OAuth 令牌和 Qdrant 索引都会保留:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nimbus<span class="w"> </span>upgrade
-</code></pre></div>
-<p>升级到特定版本:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="sb">``</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Docker<span class="w"> </span>模式下，<span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>更新服务镜像，<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>更新<span class="w"> </span>CLI<span class="w"> </span>二进制文件；<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>--gateway<span class="sb">`</span><span class="w"> </span>会同时更新两者。没有<span class="w"> </span>Docker<span class="w"> </span>的<span class="w"> </span>Linux<span class="w"> </span>模式下，<span class="sb">`</span>nimbus<span class="w"> </span>update<span class="sb">`</span><span class="w"> </span>或<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>upgrade<span class="sb">`</span><span class="w"> </span>会一起更新<span class="w"> </span>CLI、PRoot<span class="w"> </span>脚本和服务根文件系统。指定版本时使用<span class="w"> </span><span class="sb">`</span>nimbus<span class="w"> </span>update<span class="w"> </span>v1.0.3<span class="sb">`</span>（不要加<span class="w"> </span><span class="sb">`</span>--version<span class="sb">`</span>）。<span class="sb">`</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>升级到特定版本:
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">```</span>bash
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>nimbus<span class="w"> </span>update<span class="w"> </span>--version<span class="w"> </span>v1.0.3
 </code></pre></div>
 <hr />
 <h2 id="_4">卸载</h2>
-<p>一步移除 CLI、网关、本地 Docker 栈和安装目录:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>nimbus<span class="w"> </span>uninstall
+<p>一步移除 CLI、网关、本地运行时和安装目录：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>nimbus<span class="w"> </span>uninstall
 </code></pre></div>
-<p>如果希望保留你的配置(mcp.json、.env、令牌)以便将来重新安装,请加上 <code>--keep-config</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>nimbus<span class="w"> </span>uninstall<span class="w"> </span>--keep-config
-</code></pre></div>
+<p>Docker 模式下，如需在重新安装前保留配置（<code>mcp.json</code>、<code>.env</code> 和令牌），请使用 <code>--keep-config</code>：</p>
+<p><code>bash
+nimbus uninstall --keep-config</code></p>
+<p>Docker-free Linux 模式不支持 <code>--keep-config</code>。交互式终端会先要求确认，然后删除整个 Nimbus 目录及本地数据。</p>
 <hr />
 <h2 id="_5">安装的内容</h2>
 <p>安装程序会将所有内容写入 <code>~/.nimbus/</code> 目录(或你设置的 <code>$NIMBUS_HOME</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>~/.nimbus/
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>├── nimbus                # CLI 垫片
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>├── nimbus-gateway-*      # 编译后的网关二进制文件
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>├── mcp.json              # 服务器注册表
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>├── servers/              # 捆绑的 MCP 服务器
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>├── .env                  # 本地配置(OPENROUTER_API_KEY、QDRANT_URL、…)
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>└── logs/                 # 运行日志
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>~/.nimbus/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── nimbus                # CLI 垫片
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── nimbus-gateway-*      # 编译后的网关二进制文件
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>├── mcp.json              # 服务器注册表
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>├── servers/              # 捆绑的 MCP 服务器
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>├── .env                  # 本地配置(OPENROUTER_API_KEY、QDRANT_URL、…)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>└── logs/                 # 运行日志
 </code></pre></div>
 <p>它还会将 <code>export NIMBUS_HOME</code> 和 <code>PATH</code> 添加到你的 shell 配置文件(<code>~/.zshrc</code>、<code>~/.bashrc</code> 或 Windows 上的 <code>$PROFILE</code>),以便在新的 shell 中 <code>nimbus</code> 位于 PATH 上。</p>
 <hr />
 <h2 id="faq">FAQ</h2>
 <h3 id="apple-silicon-mac-arm64-not-found">在我的 Apple Silicon Mac 上,安装程序提示"arm64 not found"。</h3>
 <p>该消息来自过时的安装程序。请运行 <code>nimbus upgrade</code> 拉取最新版,或直接获取最新脚本:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Yoodule/nimbus/main/install.sh<span class="w"> </span>-o<span class="w"> </span>/tmp/install.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>/tmp/install.sh
 </code></pre></div>
 <p>当前的安装程序会跟踪 GitHub 的 CDN 重定向,检测你的架构,并在资源确实缺失时以可操作的错误快速失败。</p>
 <h3 id="docker">我可以在没有 Docker 的机器上安装吗?</h3>
-<p>不可以。Nimbus 需要运行中的 Docker 守护进程 — 网关、Qdrant、Postgres、Redis 以及捆绑的 MCP 服务器都运行在容器中。在 macOS / Windows 上使用 Docker Desktop 或 OrbStack;在 Linux 上使用 Docker Engine。<code>nimbus doctor</code> 会告诉你 Docker 是否不可达。</p>
+<p>可以，但仅限受支持的 Linux 主机。未检测到 Docker 可执行文件时，官方安装程序会自动选择 PRoot 运行时。支持 Linux amd64/arm64、glibc 2.36 及以上、至少 5 GB 可用磁盘空间，并要求主机允许 ptrace。macOS 和 Windows 仍需要 Docker Desktop 或 OrbStack。PRoot 是兼容性运行机制，并不提供与 Docker 或虚拟机等同的安全隔离边界。</p>
 <h3 id="_6">下载体积有多大?</h3>
 <p>CLI 压缩包约 30 MB。首次启动时拉取的 Docker 镜像还会再增加约 2 GB(网关、Qdrant、Postgres、Redis、Playwright/Chromium)。</p>
 <h3 id="oauth">我的 OAuth 令牌存放在哪里?</h3>

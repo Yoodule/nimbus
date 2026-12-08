@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="../../static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -965,7 +965,7 @@ version controls.</p>
 <p>At <strong>Nimbus</strong> ("Software"), built by <strong>Yoodule</strong> ("Yoodule," "we," "us," or "our"), we are deeply committed to protecting your privacy. This Privacy Policy explains our data practices, what information we collect, what remains entirely under your local control, and our alignment with global compliance standards (such as <strong>GDPR</strong> and <strong>CCPA</strong>).</p>
 <hr />
 <h2 id="1-core-philosophy-local-first-private-by-design">1. Core Philosophy: "Local-First &amp; Private-by-Design"</h2>
-<p>Nimbus is built on a <strong>local-first architecture</strong>. This means that almost all data generated, processed, or utilized by the Software remains <strong>strictly on your host machine</strong> inside isolated Docker containers.</p>
+<p>Nimbus is built on a <strong>local-first architecture</strong>. Almost all data generated, processed, or utilized by the Software remains <strong>on your host machine</strong>. The Docker runtime stores it in local Docker-managed volumes and containers. On supported Linux hosts using the Docker-free mode, services run as host processes and PRoot-managed processes under the local Nimbus data directory.</p>
 <ul>
 <li><strong>No Cloud Hosting:</strong> Yoodule does not run cloud databases, central storage logs, or tracking servers for your active workflows.</li>
 <li><strong>Credentials Isolation &amp; Third-Party LLM Keys:</strong> All user-provided API keys (including those for <strong>OpenRouter, Google Gemini, Anthropic Claude, OpenAI, and DeepSeek</strong>), OAuth tokens, vector database embeddings, local database tables, session states, and execution logs are kept in-memory or on local persistent disks (<code>~/.nimbus</code>) under your direct custody and control. <strong>Yoodule does not host, transfer, view, or have access to any of your third-party API keys, nor do we intercept, log, or monitor your prompt contents or model request/response payloads.</strong></li>

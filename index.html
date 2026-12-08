@@ -33,7 +33,7 @@
       
       
       <link rel="icon" href="static/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -482,6 +482,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#runtime-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#two-ways-to-use-nimbus" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -782,6 +793,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#runtime-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runtime options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#two-ways-to-use-nimbus" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -893,9 +915,14 @@
 </div>
 
 <p style="color: #737373; font-size: 0.9em; margin: 0 0 32px 0; text-align: center;">
-  One command installs the CLI, the gateway, and every bundled MCP server. The video walks through Docker prerequisites, the OpenRouter API key step, the optional Agent Dashboard, and importing a workflow.
+  One command installs the CLI, gateway, and bundled MCP servers. The installer uses Docker when available and supports a Docker-free PRoot runtime on compatible Linux hosts.
 </p>
 
+<h2 id="runtime-options">Runtime options</h2>
+<p>The same installer command supports Docker on Linux, macOS and Windows. On
+Linux, it also supports a Docker-free PRoot runtime for compatible amd64 and
+arm64 hosts. Docker remains recommended where available; PRoot is not a
+security boundary equivalent to Docker or a VM.</p>
 <h2 id="two-ways-to-use-nimbus">Two ways to use Nimbus</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 32px 0;">
 
@@ -1086,7 +1113,7 @@
   <em>For the technical user: every command Nimbus understands. Most people only need <code>nimbus start</code> and <code>nimbus doctor</code> — the rest is for when something goes sideways.</em>
 </p>
 
-<p>The <code>nimbus</code> CLI controls the lifecycle of your local containerized workspace.</p>
+<p>The <code>nimbus</code> CLI controls the lifecycle of your local Nimbus workspace across Docker and Docker-free Linux runtimes.</p>
 <table>
 <thead>
 <tr>
@@ -1097,51 +1124,51 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><code>nimbus start</code></td>
-<td style="text-align: left;">Boot services. Provisions and starts all Docker containers (postgres, redis, qdrant, gateway).</td>
+<td style="text-align: left;">Start services using the selected runtime. Docker mode starts containers; Docker-free Linux mode starts the PRoot-managed services.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus start --build</code></td>
-<td style="text-align: left;">Re-build &amp; boot. Rebuilds Docker images from the current source and boots services cleanly.</td>
+<td style="text-align: left;">Docker mode only. Rebuilds Docker images from the current source and boots services cleanly.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus start --gateway</code></td>
-<td style="text-align: left;">Headless mode. Runs only the gateway container — skip the full stack for CI or remote MCP-only use.</td>
+<td style="text-align: left;">Docker mode only. Runs only the gateway container — skip the full stack for CI or remote MCP-only use.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus start --fresh</code></td>
-<td style="text-align: left;">Wipe data volumes. Regenerates Postgres/Redis credentials and re-initializes the data directory.</td>
+<td style="text-align: left;">Docker mode only. Wipes Docker data volumes, regenerates Postgres/Redis credentials and re-initializes the data directory.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus stop</code></td>
-<td style="text-align: left;">Tear down. Safely terminates all container services and frees system ports.</td>
+<td style="text-align: left;">Safely stop all Nimbus services and free their ports.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus upgrade</code></td>
-<td style="text-align: left;">Refresh container images. Pulls new gateway/dashboard images, runs the one-time Qdrant schema migration if needed, and <code>compose up -d --build</code>.</td>
+<td style="text-align: left;">Refresh service images or Docker-free root filesystems, depending on the selected runtime.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus update [--gateway]</code></td>
-<td style="text-align: left;">Self-update the <strong>CLI binary</strong> itself. Downloads the platform archive, verifies SHA256 + minisign signature, atomic-replaces the running binary. <code>--gateway</code> also pulls + restarts the gateway container in the same run.</td>
+<td style="text-align: left;">Updates the CLI. In Docker-free Linux mode, also refreshes the runtime scripts and service root filesystems; <code>--gateway</code> is Docker-only.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus uninstall</code></td>
-<td style="text-align: left;">Uninstall. Removes the Nimbus CLI, containers, configuration, and <code>~/.nimbus/</code>.</td>
+<td style="text-align: left;">Removes the runtime, configuration and local data. Docker mode supports <code>--keep-config</code>; Docker-free mode confirms interactively and removes the full Nimbus home.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus doctor</code></td>
-<td style="text-align: left;">Diagnose. Checks Docker, version skew, container health, update freshness, credential drift. Exit code: 0 = clean, 1 = any warning.</td>
+<td style="text-align: left;">Diagnose. Checks Docker or PRoot compatibility, service health, version skew and credential drift.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus dashboard install</code></td>
-<td style="text-align: left;">Install the optional Agent Dashboard companion.</td>
+<td style="text-align: left;">Install the optional Agent Dashboard companion in Docker mode; it is included in the Docker-free runtime.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus dashboard uninstall</code></td>
-<td style="text-align: left;">Remove the Dashboard container and service block.</td>
+<td style="text-align: left;">Docker mode only. The Docker-free runtime includes the Dashboard as part of its managed stack and cannot remove it independently.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus dashboard status</code></td>
-<td style="text-align: left;">Show whether the Dashboard is enabled and its container state.</td>
+<td style="text-align: left;">Show Dashboard state in Docker mode or service state in Docker-free Linux mode.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>nimbus config &lt;subcommand&gt;</code></td>
