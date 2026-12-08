@@ -30,6 +30,9 @@ if ! command -v uv >/dev/null 2>&1; then
     echo "uv is required to run this script. Install it from https://astral.sh/uv" >&2
     exit 1
 fi
+# MkDocs emits a non-actionable MkDocs 2 lifecycle notice on every run.
+# Keep strict mode focused on actionable documentation warnings instead.
+export NO_MKDOCS_2_WARNING=1
 
 # -- Dirty working tree guard -----------------------------------------------
 # mkdocs gh-deploy ships any uncommitted files along with site/. Refuse

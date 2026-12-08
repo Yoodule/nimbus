@@ -224,6 +224,16 @@ def _run_pagefind(site_dir: Path, config) -> None:
             continue
         if "Pagefind" in line or "stemming" in line:
             continue
+        # uvx writes first-run binary bootstrap notices to stderr. These
+        # are package-install progress messages, not Pagefind build warnings;
+        # keep them informational so MkDocs --strict only fails on real issues.
+        notice = line.strip()
+        if (
+            notice.startswith(("Downloading pagefind-bin-extended", "Downloaded pagefind-bin-extended"))
+            or (notice.startswith("Installed ") and " packages in " in notice)
+        ):
+            log.info("pagefind: %s", notice)
+            continue
         if "Search will still work" in line or "root words" in line:
             # pagefind's per-locale CJK stemming notice. Informational;
             # log at INFO so `--strict` builds don't fail on it.
