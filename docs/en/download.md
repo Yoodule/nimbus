@@ -285,7 +285,7 @@ Most common cause: a corporate proxy intercepting TLS. Set `HTTPS_PROXY` and try
   <p style="color: #a3a3a3; font-size: 1.05em; margin: 0 0 16px 0;">
     Want a guided setup? Schedule a 1-on-1 onboarding session and we'll walk through your workspace.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     Schedule Onboarding Session →
   </a>
 </div>

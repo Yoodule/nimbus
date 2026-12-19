@@ -28,7 +28,7 @@
 워크로드당 과금되며 사용량에 따라 확장됩니다. 팀마다 사용 규모가 다르므로 견적제로 운영합니다.
 
 <div style="margin: 16px 0 0 0;">
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     견적 문의하기 →
   </a>
 </div>
@@ -84,7 +84,7 @@ US-East, US-West, EU-Frankfurt. 요청 시 추가 가능합니다.
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     가이드가 함께하는 워크스루를 원하시나요? 30분 통화를 예약해 인스턴스를 함께 설계해 봅시다.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     통화 예약 →
   </a>
   <p style="color: #737373; font-size: 0.9em; margin: 16px 0 0 0;">

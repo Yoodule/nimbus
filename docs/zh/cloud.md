@@ -28,7 +28,7 @@
 按工作负载计费,随使用量伸缩。由于每个团队的使用情况不同,仅提供报价。
 
 <div style="margin: 16px 0 0 0;">
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     联系我们获取报价 →
   </a>
 </div>
@@ -84,7 +84,7 @@ US-East、US-West、EU-Frankfurt。其他区域可按需提供。
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     想要获得指导性演示?预约一次 30 分钟的通话,我们将一起梳理你的实例范围。
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     预约通话 →
   </a>
   <p style="color: #737373; font-size: 0.9em; margin: 16px 0 0 0;">

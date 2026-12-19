@@ -250,7 +250,7 @@ Nimbus 홈 디렉터리의 `mcp.json` 을 수정해 활성 서버를 구성하�
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     가이드가 함께하는 설정을 원하시나요? 1:1 온보딩 세션을 예약하시면 워크스페이스를 함께 살펴드립니다.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     온보딩 세션 예약 →
   </a>
 </div>

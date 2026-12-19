@@ -250,7 +250,7 @@ Consultez [`nimbus --help`](download.md) pour la référence complète, ou la [p
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     Vous voulez un setup accompagné ? Réservez une session d'onboarding en 1 à 1 et nous passerons en revue votre espace de travail ensemble.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     Réserver une session d'onboarding →
   </a>
 </div>

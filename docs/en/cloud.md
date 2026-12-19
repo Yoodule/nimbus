@@ -28,7 +28,7 @@
 Per-workload, scales with usage. Quote-only because every team's footprint is different.
 
 <div style="margin: 16px 0 0 0;">
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     Talk to us for a quote →
   </a>
 </div>
@@ -84,7 +84,7 @@ US-East, US-West, EU-Frankfurt. More on request.
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     Want a guided walkthrough? Schedule a 30-minute call and we'll scope your instance together.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     Schedule a call →
   </a>
   <p style="color: #737373; font-size: 0.9em; margin: 16px 0 0 0;">

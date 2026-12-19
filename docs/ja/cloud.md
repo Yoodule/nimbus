@@ -28,7 +28,7 @@
 ワークロードごと、使用量に応じてスケール。チームごとにフットプリントが異なるため、見積もり制のみです。
 
 <div style="margin: 16px 0 0 0;">
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     見積もりを相談 →
   </a>
 </div>
@@ -84,7 +84,7 @@ US-East、US-West、EU-Frankfurt。他はリクエストに応じます。
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     ガイド付きウォークスルーをご希望ですか? 30 分の通話を予約いただければ、インスタンスのスコープを一緒に設計します。
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     通話を予約 →
   </a>
   <p style="color: #737373; font-size: 0.9em; margin: 16px 0 0 0;">

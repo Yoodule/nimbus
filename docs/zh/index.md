@@ -250,7 +250,7 @@ Nimbus 将所有基于 stdio 和 HTTP 的 MCP 服务器统一在一个接口之�
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     想要获得指导性设置?预约一对一的上线辅导,我们将一起浏览你的工作区。
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     预约上线辅导 →
   </a>
 </div>

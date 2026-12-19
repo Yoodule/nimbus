@@ -244,7 +244,7 @@ Nimbus 绑定到固定的主机端口(dashboard `3000`、网关 `8088`、noVNC `
   <p style="color: #a3a3a3; font-size: 1.05em; margin: 0 0 16px 0;">
     想要获得指导性设置?预约一对一的上线辅导,我们将一起浏览你的工作区。
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     预约上线辅导 →
   </a>
 </div>

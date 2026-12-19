@@ -28,7 +28,7 @@
 Par charge de travail, s'adapte à votre usage. Devis uniquement, car l'empreinte de chaque équipe est différente.
 
 <div style="margin: 16px 0 0 0;">
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     Demander un devis →
   </a>
 </div>
@@ -84,7 +84,7 @@ US-East, US-West, EU-Frankfurt. D'autres sur demande.
   <p style="color: #a3a3a3; font-size: 1.1em; margin: 0 0 20px 0;">
     Vous voulez un parcours guidé ? Réservez un appel de 30 minutes et nous cadrerons votre instance ensemble.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 8px; font-size: 1.05em;">
     Réserver un appel →
   </a>
   <p style="color: #737373; font-size: 0.9em; margin: 16px 0 0 0;">

@@ -244,7 +244,7 @@ Nimbus는 고정 호스트 포트 (dashboard `3000`, gateway `8088`, noVNC `6080
   <p style="color: #a3a3a3; font-size: 1.05em; margin: 0 0 16px 0;">
     가이드가 함께하는 설정을 원하시나요? 1:1 온보딩 세션을 예약하시면 워크스페이스를 함께 살펴드립니다.
   </p>
-  <a href="https://calendly.com/sundayj/30min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
+  <a href="https://calendly.com/sundayj/15min" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: #000000; text-decoration: none; font-weight: 600; padding: 12px 24px; border-radius: 8px; font-size: 1em;">
     온보딩 세션 예약 →
   </a>
 </div>
