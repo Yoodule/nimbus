@@ -883,6 +883,29 @@ if [ "$NIMBUS_SELECTED_RUNTIME" = "proot" ]; then
     [ -s "$INSTALL_DIR/compose.yaml" ] && cp -f "$INSTALL_DIR/compose.yaml" "$INSTALL_DIR/release/compose.yaml"
     [ -s "$INSTALL_DIR/mcp.json" ] && cp -f "$INSTALL_DIR/mcp.json" "$INSTALL_DIR/release/mcp.json"
 
+    # Forward the Google AI Studio key pool to Nimbus MCP. The agent worker
+    # runs as a separate MCP process, so its provider keys must be included
+    # in the MCP server env allowlist (not only the Gateway process env).
+    for MCP_CONFIG in "$INSTALL_DIR/mcp.json" "$INSTALL_DIR/release/mcp.json"; do
+        [ -s "$MCP_CONFIG" ] || continue
+        python3 - "$MCP_CONFIG" <<'PYCONFIG'
+import json
+import sys
+from pathlib import Path
+path = Path(sys.argv[1])
+config = json.loads(path.read_text())
+servers = config.get("mcpServers", config)
+server = servers.get("nimbus-mcp")
+if not isinstance(server, dict):
+    raise SystemExit(f"{path}: nimbus-mcp entry missing")
+env = server.setdefault("env", {})
+if not isinstance(env, dict):
+    raise SystemExit(f"{path}: nimbus-mcp.env must be an object")
+env["GOOGLE_API_KEYS"] = "${GOOGLE_API_KEYS}"
+path.write_text(json.dumps(config, indent=2) + "\n")
+PYCONFIG
+    done
+
     # The release tarball stores the compiled CLI as ./nimbus. Preserve it
     # under the architecture-specific name before installing the runtime shim.
     if [ "$BINARY_NAME" = "nimbus" ] && [ -f "$INSTALL_DIR/nimbus" ]; then
