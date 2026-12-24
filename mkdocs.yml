@@ -4,6 +4,7 @@ site_description: Your 24/7 Employee
 copyright: Built by <a href="https://www.linkedin.com/in/sundayj1213/?utm_source=nimbus&utm_medium=docs&utm_campaign=footer" target="_blank">Sunday Johnson</a> at <a href="https://yoodule.com?utm_source=nimbus&utm_medium=docs&utm_campaign=footer">Yoodule</a>
 
 extra_css:
+  - static/nimbus-original.css
   - extra.css
 
 # Pagefind's UI is loaded by overrides/main.html (extrahead + extrafooter
@@ -33,10 +34,10 @@ theme:
   logo: static/favicon.svg
   favicon: static/favicon.svg
   palette:
-    # Default to beautiful dark mode
-    - scheme: slate
-      primary: black
-      accent: white
+    # Temporary light palette for the docs visual preview
+    - scheme: default
+      primary: white
+      accent: green
   features:
     # navigation.instant is INCOMPATIBLE with the i18n plugin's
     # contextual language switcher (the plugin emits a hard WARNING
@@ -97,6 +98,8 @@ plugins:
           build: true
           nav_translations:
             Home: 홈
+            Use cases: 사용 사례
+            Product overview: 제품 개요
             Download: 다운로드
             Cloud: 클라우드
             Configuration: 설정
@@ -104,11 +107,14 @@ plugins:
             Official License: 공식 라이선스
             Terms of Service: 서비스 약관
             Privacy Policy: 개인정보처리방침
+            Contact: 문의하기
         - locale: es
           name: Español
           build: true
           nav_translations:
             Home: Inicio
+            Use cases: Casos de uso
+            Product overview: Descripción del producto
             Download: Descarga
             Cloud: Nube
             Configuration: Configuración
@@ -116,11 +122,14 @@ plugins:
             Official License: Licencia oficial
             Terms of Service: Términos de servicio
             Privacy Policy: Política de privacidad
+            Contact: Contacto
         - locale: fr
           name: Français
           build: true
           nav_translations:
             Home: Accueil
+            Use cases: Cas d’usage
+            Product overview: Présentation du produit
             Download: Téléchargement
             Cloud: Cloud
             Configuration: Configuration
@@ -128,11 +137,14 @@ plugins:
             Official License: Licence officielle
             Terms of Service: Conditions d'utilisation
             Privacy Policy: Politique de confidentialité
+            Contact: Contact
         - locale: ja
           name: 日本語
           build: true
           nav_translations:
             Home: ホーム
+            Use cases: ユースケース
+            Product overview: 製品概要
             Download: ダウンロード
             Cloud: クラウド
             Configuration: 設定
@@ -140,11 +152,14 @@ plugins:
             Official License: 公式ライセンス
             Terms of Service: 利用規約
             Privacy Policy: プライバシーポリシー
+            Contact: お問い合わせ
         - locale: zh
           name: 中文
           build: true
           nav_translations:
             Home: 首页
+            Use cases: 使用场景
+            Product overview: 产品概览
             Download: 下载
             Cloud: 云
             Configuration: 配置
@@ -152,6 +167,7 @@ plugins:
             Official License: 官方许可
             Terms of Service: 服务条款
             Privacy Policy: 隐私政策
+            Contact: 联系我们
   # The built-in `search` plugin is intentionally omitted. Pagefind
   # ships its own search UI mounted via overrides/main.html; keeping
   # the built-in plugin here would write a stale site/search/
@@ -173,6 +189,10 @@ hooks:
 # from the nav_translations block inside each language entry above.
 nav:
   - Home: en/index.md
+  - Use cases:
+      - Overview: en/use-cases/index.md
+      - CPA prospect research: en/use-cases/cpa-prospect-research/index.md
+  - Product overview: en/overview.md
   - Download: en/download.md
   - Cloud: en/cloud.md
   - Configuration: en/configuration.md
@@ -180,3 +200,4 @@ nav:
   - Official License: en/license.md
   - Terms of Service: en/terms_of_service.md
   - Privacy Policy: en/privacy_policy.md
+  - Contact: en/contact.md
