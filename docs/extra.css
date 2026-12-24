@@ -691,8 +691,7 @@ body, .md-container, .md-main, .md-content, .md-sidebar {
   width: 28px;
   height: 28px;
   margin: 0 auto .5rem;
-  border-radius: 5px;
-  object-fit: contain;
+  flex: 0 0 28px;
 }
 .workflow-connector {
   flex: 0 0 32px;
