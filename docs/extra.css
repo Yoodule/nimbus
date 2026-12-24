@@ -683,14 +683,12 @@ body, .md-container, .md-main, .md-content, .md-sidebar {
   background: #f5f8f5;
 }
 .workflow-agent-mark {
-  display: grid;
+  display: block;
   width: 28px;
   height: 28px;
-  place-items: center;
   margin-bottom: .5rem;
   border-radius: 5px;
-  background: #315c4c;
-  color: white;
+  object-fit: contain;
 }
 .workflow-connector {
   flex: 0 0 32px;
