@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://nimbus.yoodule.com/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/"/>
@@ -13,7 +13,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/cloud/"/>
@@ -24,7 +24,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/configuration/"/>
@@ -34,8 +34,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/download/"/>
@@ -46,7 +57,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/license/"/>
@@ -56,8 +67,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/privacy_policy/"/>
@@ -68,7 +90,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/terms_of_service/"/>
@@ -79,7 +101,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/troubleshooting/"/>
@@ -89,8 +111,30 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ko/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
@@ -101,7 +145,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ko/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/cloud/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
@@ -112,7 +156,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ko/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
@@ -122,8 +166,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ko/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ko/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/download/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
@@ -134,7 +189,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ko/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/license/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
@@ -144,8 +199,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ko/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ko/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
@@ -156,7 +222,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ko/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
@@ -167,7 +233,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ko/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
@@ -177,8 +243,30 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ko/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/es/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
@@ -189,7 +277,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/es/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/cloud/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
@@ -200,7 +288,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/es/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
@@ -210,8 +298,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/es/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/es/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/download/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
@@ -222,7 +321,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/es/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/license/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
@@ -232,8 +331,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/es/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/es/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
@@ -244,7 +354,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/es/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
@@ -255,7 +365,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/es/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
@@ -265,8 +375,30 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/es/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/fr/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
@@ -277,7 +409,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/fr/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/cloud/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
@@ -288,7 +420,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/fr/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
@@ -298,8 +430,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/fr/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/fr/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/download/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
@@ -310,7 +453,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/fr/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/license/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
@@ -320,8 +463,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/fr/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/fr/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
@@ -332,7 +486,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/fr/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
@@ -343,7 +497,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/fr/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
@@ -353,8 +507,30 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/fr/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ja/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
@@ -365,7 +541,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ja/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/cloud/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
@@ -376,7 +552,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ja/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
@@ -386,8 +562,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ja/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ja/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/download/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
@@ -398,7 +585,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ja/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/license/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
@@ -408,8 +595,19 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ja/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/ja/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
@@ -420,7 +618,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ja/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
@@ -431,7 +629,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/ja/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
@@ -441,8 +639,30 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/ja/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/zh/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/"/>
@@ -453,7 +673,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/zh/cloud/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/cloud/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/cloud/"/>
@@ -464,7 +684,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/zh/configuration/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/configuration/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/configuration/"/>
@@ -474,8 +694,19 @@
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/configuration/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/zh/contact/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/contact/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/contact/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/contact/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/contact/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/contact/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/zh/download/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/download/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/download/"/>
@@ -486,7 +717,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/zh/license/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/license/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/license/"/>
@@ -496,8 +727,19 @@
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/license/"/>
     </url>
     <url>
+        <loc>https://nimbus.yoodule.com/zh/overview/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/overview/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/overview/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/overview/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/overview/"/>
+    </url>
+    <url>
         <loc>https://nimbus.yoodule.com/zh/privacy_policy/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/privacy_policy/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/privacy_policy/"/>
@@ -508,7 +750,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/zh/terms_of_service/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/terms_of_service/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/terms_of_service/"/>
@@ -519,7 +761,7 @@
     </url>
     <url>
         <loc>https://nimbus.yoodule.com/zh/troubleshooting/</loc>
-        <lastmod>2026-12-19</lastmod>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/troubleshooting/"/>
@@ -527,5 +769,27 @@
         <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/troubleshooting/"/>
         <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/troubleshooting/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/zh/use-cases/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/"/>
+    </url>
+    <url>
+        <loc>https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/</loc>
+        <lastmod>2026-12-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://nimbus.yoodule.com/zh/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://nimbus.yoodule.com/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://nimbus.yoodule.com/es/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://nimbus.yoodule.com/fr/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://nimbus.yoodule.com/ja/use-cases/cpa-prospect-research/"/>
+        <xhtml:link rel="alternate" hreflang="ko" href="https://nimbus.yoodule.com/ko/use-cases/cpa-prospect-research/"/>
     </url>
 </urlset>

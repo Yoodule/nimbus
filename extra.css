@@ -1,3 +1,4 @@
+
 /* docs/extra.css
  *
  * mkdocs Material extras for nimbus.yoodule.com.
@@ -328,3 +329,1135 @@
    recolor the trigger to match mkdocs-material's dark header failed
    because pagefind hardens its base styles with a high-specificity
    selector. Use the trigger as Pagefind ships it. */
+
+
+/* ------------------------------------------------------------------
+   Temporary Explee-inspired documentation refresh.
+   Visual-only overrides: preserve page content, navigation and search.
+   ------------------------------------------------------------------ */
+:root {
+  --md-default-bg-color: #f6f4f3;
+  --md-default-fg-color: #252523;
+  --md-default-fg-color--light: #66635f;
+  --md-default-fg-color--lighter: #8b8782;
+  --md-default-fg-color--lightest: #d6d5d4;
+  --md-primary-fg-color: #f6f4f3;
+  --md-primary-fg-color--dark: #eeecea;
+  --md-primary-fg-color--light: #ffffff;
+  --md-accent-fg-color: #385f50;
+  --md-code-bg-color: #eeecea;
+  --md-code-fg-color: #292825;
+  --nimbus-border: #dedbd7;
+  --nimbus-surface: #ffffff;
+  --nimbus-muted: #77736e;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #f6f4f3;
+  --md-default-fg-color: #252523;
+  --md-default-fg-color--light: #66635f;
+  --md-default-fg-color--lighter: #8b8782;
+  --md-default-fg-color--lightest: #d6d5d4;
+  --md-primary-fg-color: #f6f4f3;
+  --md-primary-fg-color--dark: #eeecea;
+  --md-primary-fg-color--light: #ffffff;
+  --md-accent-fg-color: #385f50;
+  --md-code-bg-color: #eeecea;
+  --md-code-fg-color: #292825;
+}
+
+body, .md-container, .md-main, .md-content, .md-sidebar {
+  background: #f6f4f3;
+  color: #252523;
+}
+.md-header, .md-tabs {
+  background: rgba(246, 244, 243, .94);
+  color: #252523;
+  box-shadow: none;
+  border-bottom: 1px solid var(--nimbus-border);
+}
+.md-header {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(16px);
+}
+.md-header__title, .md-header__button, .md-tabs__link {
+  color: #252523;
+}
+.md-tabs__link--active, .md-tabs__link:hover,
+.md-header__button:hover { color: #385f50; }
+.md-tabs__item { height: 2.8rem; }
+.md-main__inner { max-width: 1440px; }
+.md-content { padding-bottom: 4rem; }
+.md-content__inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 2.25rem;
+}
+.md-typeset {
+  color: #393733;
+  font-size: .78rem;
+  line-height: 1.8;
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3,
+.md-typeset h4 {
+  color: #22211f;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+}
+.md-typeset h1 {
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  margin: 0 0 1.4rem;
+  letter-spacing: -.055em;
+}
+.md-typeset h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  margin: 3.6rem 0 1.1rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--nimbus-border);
+}
+.md-typeset h3 { font-size: 1.2rem; margin-top: 2.1rem; }
+.md-typeset p { color: #5f5b56; margin: .85rem 0 1.15rem; }
+.md-typeset a { color: #315c4c; text-decoration-color: #b7c9bf; }
+.md-typeset a:hover { color: #1d4335; text-decoration-color: currentColor; }
+.md-typeset strong { color: #282622; font-weight: 650; }
+
+.md-sidebar { border-color: transparent; }
+.md-nav__title, .md-nav__link { color: #625e59; }
+.md-nav__link--active, .md-nav__link:focus, .md-nav__link:hover {
+  color: #315c4c;
+}
+.md-nav__item .md-nav__link--active {
+  background: #e9e7e3;
+  border-radius: 7px;
+  font-weight: 650;
+}
+.md-search__form { background: #eeecea; border: 1px solid #dedbd7; border-radius: 9px; }
+.md-search__input { color: #292825; }
+.md-search__icon { color: #77736e; }
+.md-typeset hr { border-bottom-color: var(--nimbus-border); }
+
+.md-typeset .admonition, .md-typeset details {
+  background: #fff;
+  border: 1px solid var(--nimbus-border);
+  border-left: 3px solid #9bb8a8;
+  border-radius: 12px;
+  box-shadow: none;
+  color: #4e4a45;
+  padding: .9rem 1.15rem;
+}
+.md-typeset .admonition-title, .md-typeset summary {
+  background: transparent;
+  color: #282622;
+  font-weight: 650;
+}
+.md-typeset pre, .md-typeset .highlight pre {
+  background: #eeecea !important;
+  border: 1px solid #dedbd7;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.md-typeset code {
+  background: #ebe9e5;
+  color: #315c4c;
+  border-radius: 5px;
+}
+.md-typeset pre code { background: transparent; color: #393733; }
+.md-typeset table:not([class]) {
+  border: 1px solid var(--nimbus-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.md-typeset table:not([class]) th {
+  background: #eeecea;
+  color: #282622;
+  font-weight: 650;
+}
+.md-typeset table:not([class]) td,
+.md-typeset table:not([class]) th { border-color: var(--nimbus-border); }
+
+.download-grid { gap: 18px; margin: 2rem 0 2.8rem; }
+.download-card {
+  background: #fff;
+  border: 1px solid #dedbd7;
+  border-radius: 16px;
+  padding: 30px 28px;
+  box-shadow: 0 2px 8px rgba(35, 31, 26, .025);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.download-card:hover {
+  border-color: #b9c8bf;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(35, 31, 26, .06);
+}
+.download-card .platform-icon { color: #315c4c; }
+.download-card .platform-name { color: #282622; }
+.download-card .platform-subtitle { color: #77736e; }
+.download-card .direct-links a { color: #5f5b56; }
+.download-card .direct-links a:hover { color: #315c4c; }
+.download-card .platform-footer { color: #77736e; border-color: #e9e6e2; }
+.install-cmd {
+  background: #f6f4f3;
+  border: 1px solid #dedbd7;
+  border-radius: 9px;
+  color: #393733;
+}
+.install-cmd code { color: #393733; }
+.download-hero {
+  background: #fff;
+  border: 1px solid #dedbd7;
+  border-radius: 18px;
+  padding: clamp(28px, 5vw, 52px);
+}
+.download-hero h3 { color: #24221f; }
+.download-hero p { color: #66615b; }
+.prereq-callout {
+  background: #fff;
+  border: 1px solid #dedbd7;
+  border-left: 3px solid #9bb8a8;
+  border-radius: 12px;
+  color: #5f5b56;
+}
+.prereq-callout strong { color: #282622; }
+.prereq-callout pre {
+  background: #f6f4f3;
+  border: 1px solid #dedbd7;
+  border-radius: 8px;
+}
+.prereq-callout pre code { color: #393733; }
+.tabbed-set.tabbed-alternate .tabbed-labels > label {
+  color: #77736e;
+  border-radius: 8px;
+}
+.tabbed-set.tabbed-alternate .tabbed-labels > label:hover,
+.tabbed-set.tabbed-alternate .tabbed-labels > label:has(+ input:checked) {
+  background: #e9e7e3;
+  border-color: #dedbd7;
+  color: #315c4c;
+}
+.md-footer { background: #eeecea; color: #5f5b56; border-top: 1px solid #dedbd7; }
+.md-footer-meta { background: #e9e7e3; color: #77736e; }
+
+@media (max-width: 768px) {
+  .md-content__inner { padding: 1.3rem 1rem 3rem; }
+  .md-typeset h1 { font-size: 2.35rem; }
+  .md-typeset h2 { margin-top: 2.7rem; }
+  .download-grid { grid-template-columns: 1fr; gap: 14px; }
+  .download-card { padding: 24px 22px; }
+  .download-hero { padding: 28px 20px; }
+}
+
+
+/* Nimbus marketing pages */
+
+.md-typeset {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.md-header .md-logo img {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 2px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #dedbd7;
+  border-radius: 5px;
+  object-fit: contain;
+}
+.md-header .md-logo { margin-right: 4px; }
+.marketing-home { max-width: 100%; }
+.marketing-hero {
+  padding: clamp(2.8rem, 8vw, 6.4rem) 0 3.8rem;
+  text-align: center;
+}
+.marketing-eyebrow, .marketing-card-kicker, .marketing-feature-index, .usecase-kicker {
+  color: #557465;
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.md-typeset .marketing-hero h1 {
+  max-width: 780px;
+  margin: .9rem auto 1.15rem;
+  color: #22211f;
+  font-size: clamp(2.45rem, 6vw, 4.3rem);
+  font-weight: 650;
+  letter-spacing: -.065em;
+  line-height: 1.04;
+}
+.marketing-lede {
+  max-width: 650px;
+  margin: 0 auto 1.65rem !important;
+  color: #66615b;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.marketing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .7rem;
+}
+.md-typeset a.marketing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 42px;
+  padding: .72rem 1.1rem;
+  border: 1px solid #315c4c;
+  border-radius: 5px;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.md-typeset a.marketing-button-primary {
+  background: #315c4c;
+  color: #fff;
+}
+.md-typeset a.marketing-button-primary:hover {
+  background: #244b3c;
+  border-color: #244b3c;
+  color: #fff;
+}
+.md-typeset a.marketing-button-secondary {
+  background: transparent;
+  border-color: #d8d5d0;
+  color: #393733;
+}
+.md-typeset a.marketing-button-secondary:hover {
+  background: #eeecea;
+  border-color: #bdb9b2;
+}
+.workflow-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 780px;
+  margin: 3.2rem auto 0;
+  padding: 1.2rem;
+  border: 1px solid #dedbd7;
+  border-radius: 8px;
+  background: rgba(255,255,255,.72);
+}
+.workflow-node, .workflow-agent {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  min-width: 0;
+  padding: 1rem;
+  text-align: left;
+}
+.workflow-node-icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  margin-bottom: .5rem;
+  border: 1px solid #dedbd7;
+  border-radius: 5px;
+  color: #557465;
+  font-size: .65rem;
+  font-weight: 650;
+}
+.workflow-node strong, .workflow-agent strong {
+  color: #292825;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.workflow-node small, .workflow-agent small {
+  color: #77736e;
+  font-size: .7rem;
+}
+.workflow-agent {
+  flex: 0 0 32%;
+  border: 1px solid #b9c8bf;
+  border-radius: 6px;
+  background: #f5f8f5;
+}
+.workflow-agent-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  margin-bottom: .5rem;
+  border-radius: 5px;
+  background: #315c4c;
+  color: white;
+}
+.workflow-connector {
+  flex: 0 0 32px;
+  height: 1px;
+  background: #c8c4bd;
+}
+.marketing-section {
+  padding: 2.5rem 0 3.4rem;
+  border-top: 1px solid #dedbd7;
+}
+.marketing-section-heading { max-width: 590px; margin-bottom: 1.4rem; }
+.md-typeset .marketing-section-heading h2 {
+  margin: .5rem 0 .55rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+.marketing-section-heading > p:last-child {
+  margin: 0;
+  color: #77736e;
+  font-size: .9rem;
+}
+.marketing-usecase-card, .usecase-listing-card {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: 1.5rem;
+  border: 1px solid #dedbd7;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.marketing-usecase-card:hover, .usecase-listing-card:hover {
+  border-color: #9bb8a8;
+  transform: translateY(-2px);
+}
+.marketing-card-title, .usecase-listing-card strong {
+  color: #292825;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.marketing-card-description, .usecase-listing-card > span:not(.usecase-kicker):not(.usecase-card-link) {
+  color: #77736e;
+  font-size: .86rem;
+  line-height: 1.65;
+}
+.marketing-card-link, .usecase-card-link {
+  margin-top: .35rem;
+  color: #315c4c;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.marketing-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 2rem 0 3.5rem;
+  border-top: 1px solid #dedbd7;
+}
+.marketing-feature {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid #dedbd7;
+  border-radius: 6px;
+  background: rgba(255,255,255,.6);
+}
+.md-typeset .marketing-feature h3 {
+  margin: .8rem 0 .45rem;
+  color: #292825;
+  font-size: 1rem;
+  letter-spacing: -.025em;
+}
+.marketing-feature p {
+  margin: 0 0 .8rem;
+  color: #77736e;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+.marketing-feature a {
+  color: #315c4c;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.usecase-listing { margin: 1.5rem 0 3rem; }
+.md-typeset .usecase-listing-card { max-width: 650px; }
+.md-typeset .usecase-listing-card strong { font-size: 1.3rem; }
+.md-typeset h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.md-typeset h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+.md-typeset p, .md-typeset li { font-size: .86rem; line-height: 1.75; }
+
+@media (max-width: 768px) {
+  .marketing-hero { padding: 2.5rem 0 2.6rem; }
+  .md-typeset .marketing-hero h1 {
+    max-width: 560px;
+    font-size: clamp(2.15rem, 9vw, 2.65rem);
+    line-height: 1.08;
+  }
+  .marketing-lede { font-size: .88rem; line-height: 1.65; }
+  .workflow-visual { margin-top: 2.2rem; padding: .55rem; }
+  .workflow-node, .workflow-agent { padding: .65rem .45rem; }
+  .workflow-node strong, .workflow-agent strong { font-size: .68rem; }
+  .workflow-node small, .workflow-agent small { font-size: .58rem; }
+  .workflow-connector { flex-basis: 14px; }
+  .workflow-agent { flex-basis: 34%; }
+  .marketing-section { padding: 2rem 0 2.4rem; }
+  .marketing-feature-grid { grid-template-columns: 1fr; gap: .7rem; padding: 1.5rem 0 2.5rem; }
+  .marketing-feature { padding: 1rem; }
+  .md-typeset p, .md-typeset li { font-size: .82rem; }
+}
+
+/* Header and footer: consistent light marketing-site chrome */
+.md-header,
+.md-header[data-md-component="header"],
+.md-tabs {
+  background: #fff !important;
+  color: #252523 !important;
+  border-bottom: 1px solid #dedbd7 !important;
+  box-shadow: none !important;
+}
+.md-header__inner { min-height: 3.25rem; }
+.md-header__title,
+.md-header__topic,
+.md-header__button,
+.md-header__button .md-icon,
+.md-header__button svg,
+.md-tabs__link,
+.md-header__source,
+.md-header__source a {
+  color: #252523 !important;
+  fill: currentColor;
+}
+.md-header__button:hover,
+.md-header__source a:hover,
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  color: #315c4c !important;
+}
+.md-header .md-logo img {
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  padding: 2px !important;
+  border: 1px solid #dedbd7 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  object-fit: contain;
+}
+.md-header .md-logo { margin-right: .3rem; }
+.md-header__title { font-weight: 600; }
+.md-tabs {
+  border-top: 0 !important;
+  background: #fff !important;
+}
+.md-tabs__item { height: 2.7rem; }
+.md-tabs__link { opacity: .78; font-size: .72rem; }
+.md-tabs__link--active { opacity: 1; font-weight: 600; }
+
+/* Replace the stock MkDocs footer with a restrained Nimbus footer. */
+.md-footer { display: block !important; }
+.nimbus-site-footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid #dedbd7;
+  background: #fff;
+  color: #5f5b56;
+}
+.nimbus-site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.65rem 1.5rem;
+}
+.nimbus-site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: #252523 !important;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  text-decoration: none !important;
+}
+.nimbus-site-footer__brand img {
+  display: block;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 2px;
+  border: 1px solid #dedbd7;
+  border-radius: 5px;
+  background: #fff;
+}
+.nimbus-site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .65rem 1.35rem;
+}
+.nimbus-site-footer__links a {
+  color: #66615b !important;
+  font-size: .72rem;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+.nimbus-site-footer__links a:hover { color: #315c4c !important; }
+.nimbus-site-footer__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: .9rem 1.5rem 1.1rem;
+  border-top: 1px solid #eeecea;
+  color: #8a857f;
+  font-size: .66rem;
+  line-height: 1.5;
+}
+.nimbus-site-footer__meta a {
+  color: #77736e !important;
+  text-decoration: none;
+}
+@media (max-width: 768px) {
+  .md-header__inner { min-height: 3rem; }
+  .md-tabs__link { font-size: .66rem; }
+  .nimbus-site-footer__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.35rem 1rem;
+  }
+  .nimbus-site-footer__links {
+    justify-content: flex-start;
+    gap: .7rem 1.1rem;
+  }
+  .nimbus-site-footer__meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .3rem;
+    padding: .8rem 1rem 1rem;
+  }
+}
+
+
+/* CPA prospect research form and results embed */
+.cpa-research-embed {
+  width: 100%;
+  margin: 1.5rem 0 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+}
+.cpa-research-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 900px;
+  height: 900px;
+  border: 0;
+  background: #fff;
+}
+@media (max-width: 600px) {
+  .cpa-research-embed {
+    margin-inline: -0.25rem;
+    width: calc(100% + 0.5rem);
+    border-radius: 0.75rem;
+  }
+}
+
+
+
+/* Nimbus docs: apply the approved CPA landing-page design tokens to the
+   existing documentation shell. Keep the existing Material navigation,
+   tabs, language selector, search, and side navigation intact. */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  color-scheme: light;
+  --paper: #fdfcfa;
+  --ink: #181818;
+  --muted: #898989;
+  --line: #e6e5e2;
+  --green: #00c758;
+  --green-dark: #00a94a;
+  --soft: #f0f0ee;
+  --md-default-bg-color: #fdfcfa;
+  --md-default-fg-color: #181818;
+  --md-default-fg-color--light: #66615b;
+  --md-default-fg-color--lighter: #898989;
+  --md-default-fg-color--lightest: #e6e5e2;
+  --md-primary-fg-color: #fdfcfa;
+  --md-primary-fg-color--dark: #f0f0ee;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-bg-color: #181818;
+  --md-accent-fg-color: #00a94a;
+  --md-code-bg-color: #f0f0ee;
+  --md-code-fg-color: #292929;
+  --font-body: Geist, "DM Sans", system-ui, sans-serif;
+  --font-display: Onest, Geist, system-ui, sans-serif;
+}
+html, body, .md-container, .md-main, .md-main__inner, .md-content,
+.md-sidebar, .md-sidebar__scrollwrap, .md-content__inner {
+  background: #fdfcfa !important;
+}
+html { scroll-behavior: smooth; }
+body, .md-typeset, .md-nav, .md-header, .md-tabs, .md-footer {
+  font-family: var(--font-body) !important;
+  color: #181818;
+  -webkit-font-smoothing: antialiased;
+}
+.md-header, .md-tabs {
+  background: #fdfcfa !important;
+  color: #181818 !important;
+  box-shadow: none !important;
+}
+.md-header { border-bottom: 1px solid #e6e5e2; }
+.md-header__inner { min-height: 64px; }
+.md-header__title, .md-header__button, .md-header__button svg,
+.md-header__source, .md-header__source a, .md-tabs__link,
+.md-header .md-logo { color: #181818 !important; }
+.md-header__title { font-family: var(--font-display) !important; font-weight: 600; }
+.md-header__button:hover, .md-header__source a:hover,
+.md-tabs__link:hover, .md-tabs__link--active {
+  color: #00a94a !important;
+}
+.md-header .md-logo img { width: 27px; height: 27px; }
+.md-tabs { border-bottom: 1px solid #e6e5e2; }
+.md-tabs__item { height: 46px; }
+.md-tabs__link {
+  opacity: .78; font: 500 13px/1 var(--font-display) !important;
+}
+.md-tabs__link--active { opacity: 1; font-weight: 600 !important; }
+.md-sidebar { border-color: transparent !important; }
+.md-nav__title, .md-nav__link, .md-nav__item {
+  font-family: var(--font-body) !important;
+}
+.md-nav__title { color: #181818 !important; font-weight: 600 !important; }
+.md-nav__link { color: #66615b !important; font-size: 13px !important; }
+.md-nav__link:hover, .md-nav__link--active {
+  color: #00a94a !important;
+}
+.md-nav__link--active { font-weight: 600 !important; }
+.md-content__inner { padding-top: 2rem; }
+.md-typeset {
+  color: #343434; font-size: 15px; line-height: 1.7;
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4,
+.md-typeset .admonition-title, .md-typeset summary {
+  color: #181818;
+  font-family: var(--font-display) !important;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.md-typeset h1 { font-size: clamp(2.35rem, 4.8vw, 3.8rem); line-height: 1.03; }
+.md-typeset h2 { font-size: clamp(1.8rem, 3.1vw, 2.5rem); line-height: 1.1; }
+.md-typeset h3 { font-size: 1.3rem; line-height: 1.25; }
+.md-typeset p, .md-typeset li { color: #66615b; }
+.md-typeset a { color: #008f43; }
+.md-typeset a:hover { color: #006f34; }
+.md-typeset strong { color: #292929; }
+.md-typeset pre, .md-typeset .highlight pre,
+.md-typeset table:not([class]), .md-typeset .admonition,
+.md-typeset details { border-radius: 4px; box-shadow: none; }
+.md-typeset pre, .md-typeset .highlight pre,
+.md-typeset table:not([class]) { border: 1px solid #e6e5e2; }
+.md-typeset table:not([class]) th { background: #f0f0ee; color: #343434; }
+.md-typeset code { border-radius: 3px; }
+.md-typeset hr { border-bottom-color: #e6e5e2; }
+.md-footer { background: #fdfcfa !important; color: #898989 !important; }
+.md-footer-meta { background: #f0f0ee !important; }
+.md-footer a { color: #66615b !important; }
+.md-footer a:hover { color: #00a94a !important; }
+.nimbus-site-footer {
+  background: #fdfcfa; border-top: 1px solid #e6e5e2;
+  color: #898989; font-family: var(--font-body);
+}
+.nimbus-site-footer a { color: #66615b; }
+.nimbus-site-footer a:hover { color: #00a94a; }
+@media (max-width: 767px) {
+  .md-header__inner { min-height: 60px; }
+  .md-tabs__link { font-size: 12px !important; }
+  .md-content__inner { padding: 1.5rem 1rem 2rem; }
+}
+
+
+/* Typography is taken directly from the approved CPA form design. */
+:root {
+  --font-body: "Geist", "DM Sans", system-ui, sans-serif;
+  --font-display: "Onest", "Geist", system-ui, sans-serif;
+}
+html, body {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.md-typeset, .md-nav, .md-search, .md-header, .md-tabs,
+.md-footer, .md-typeset input, .md-typeset textarea, .md-typeset select {
+  font-family: var(--font-body) !important;
+}
+.md-typeset { font-size: 16px !important; line-height: 1.5 !important; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4,
+.md-header__title, .md-tabs__link, .md-nav__title, .md-nav__link,
+.md-typeset button, .md-typeset summary {
+  font-family: var(--font-display) !important;
+}
+.md-typeset h1 { font-size: clamp(46px, 5.2vw, 66px) !important; line-height: .99 !important; letter-spacing: -.065em !important; font-weight: 500 !important; }
+.md-typeset h2 { font-size: clamp(32px, 3.3vw, 40px) !important; line-height: 1.08 !important; letter-spacing: -.05em !important; font-weight: 500 !important; }
+.md-typeset h3 { font-size: 17px !important; line-height: 1.25 !important; font-weight: 600 !important; letter-spacing: -.025em !important; }
+.md-header__title { font-size: 23px !important; line-height: 1 !important; letter-spacing: -.7px !important; font-weight: 650 !important; }
+.nimbus-header-brand__name { display: flex !important; align-items: center; gap: 10px; }
+.nimbus-header-brand__byline { display: inline-flex; align-items: center; margin-left: 2px; padding-left: 11px; border-left: 1px solid #e6e5e2; color: #777; font: 400 11px/1.2 var(--font-body); letter-spacing: 0; white-space: nowrap; }
+.md-header .md-logo img { width: 27px; height: 27px; }
+.md-nav__link, .md-tabs__link { font-size: 13px !important; }
+@media (max-width: 600px) {
+  .md-header__title { font-size: 20px !important; }
+  .nimbus-header-brand__byline { font-size: 10px; padding-left: 8px; margin-left: 0; }
+  .md-typeset h1 { font-size: clamp(39px, 11vw, 52px) !important; }
+}
+
+/* Keep the Nimbus wordmark vertically centred with the header icon. */
+.md-header__title .nimbus-header-brand__name {
+  align-items: center !important;
+  transform: translateY(8px);
+}
+
+/* Give the Nimbus mark enough visual weight to balance the wordmark. */
+.md-header .md-logo {
+  width: 36px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  margin: 0 7px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.md-header .md-logo img,
+.md-header .md-logo svg {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  max-height: 34px !important;
+}
+.md-header__title .nimbus-header-brand__name {
+  transform: none !important;
+  align-items: center !important;
+}
+
+
+/* Header: keep the hamburger as the only menu-side mark; make it easier to see. */
+.md-header__inner > label[for="__drawer"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
+  margin: 0 .45rem 0 0 !important;
+}
+.md-header__inner > label[for="__drawer"] svg {
+  width: 1.55rem !important;
+  height: 1.55rem !important;
+}
+
+/* Retain the stock Material footer; add only a quiet product attribution. */
+.nimbus-footer-product-note {
+  padding: .45rem 1rem .8rem;
+  color: #898989;
+  font: 400 11px/1.5 var(--font-body);
+  text-align: center;
+}
+
+/* Keep the hamburger and Nimbus wordmark on the same horizontal centreline. */
+.md-header__inner {
+  display: flex !important;
+  align-items: center !important;
+}
+.md-header__inner > label[for="__drawer"] {
+  align-self: center !important;
+  flex: 0 0 2.75rem;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  transform: none !important;
+}
+.md-header__title.nimbus-header-brand {
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 2.75rem;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.md-header__title .md-header__ellipsis,
+.md-header__title .nimbus-header-brand__name {
+  display: flex !important;
+  align-items: center !important;
+  height: 100%;
+  transform: none !important;
+}
+
+
+/* Make the original documentation footer visible and give it clear contrast. */
+.md-footer {
+  display: block !important;
+  margin-top: 3rem;
+  background: #181818 !important;
+  color: #fdfcfa !important;
+  border-top: 1px solid #181818 !important;
+}
+.md-footer-meta,
+.md-footer-meta.md-typeset {
+  background: #181818 !important;
+  color: #d2d0cc !important;
+}
+.md-footer .md-copyright,
+.md-footer .md-copyright__highlight,
+.md-footer .md-copyright a,
+.md-footer a {
+  color: #d2d0cc !important;
+}
+.md-footer a:hover { color: #00c758 !important; }
+.md-footer-meta__inner { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.nimbus-footer-product-note {
+  padding: 0 1rem 1.2rem;
+  background: #181818;
+  color: #a8a6a1;
+  font: 400 11px/1.5 var(--font-body);
+  text-align: center;
+}
+
+/* Tiny optical correction: bring the Nimbus lockup closer to the hamburger. */
+.md-header__title.nimbus-header-brand {
+  margin-left: -2px !important;
+}
+
+
+/* Footer: CPA form's restrained brand/tagline layout, adapted to docs. */
+.md-footer { display: none !important; }
+.nimbus-docs-footer {
+  width: 100%;
+  margin-top: 3rem;
+  padding: 0 max(32px, calc((100% - 1200px) / 2));
+  background: #fdfcfa;
+  border-top: 1px solid #e6e5e2;
+  color: #929292;
+  font: 400 11px/1.4 var(--font-body);
+}
+.nimbus-docs-footer__main {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nimbus-docs-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #181818 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.nimbus-docs-footer__brand img { width: 25px; height: 25px; display: block; }
+.nimbus-docs-footer__name {
+  font: 600 20px/1 var(--font-display);
+  letter-spacing: -.6px;
+}
+.nimbus-docs-footer__byline {
+  margin-left: 3px;
+  padding-left: 11px;
+  border-left: 1px solid #e6e5e2;
+  color: #777;
+  font: 400 11px/1.2 var(--font-body);
+}
+.nimbus-docs-footer__tagline { color: #929292; text-align: right; }
+.nimbus-docs-footer__actions { display: inline-flex; align-items: center; gap: 18px; white-space: nowrap; }
+.nimbus-docs-footer__actions a { color: #666 !important; text-decoration: none; font-size: 11px; }
+.nimbus-docs-footer__actions a:hover { color: #00a94a !important; }
+.nimbus-docs-footer__actions .nimbus-docs-footer__demo { color: #008f42 !important; font-weight: 600; }
+.nimbus-docs-footer__meta {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #eeece8;
+  color: #a09e99;
+  font-size: 10px;
+}
+.nimbus-docs-footer__meta a { color: #777 !important; text-decoration: none; }
+.nimbus-docs-footer__meta a:hover { color: #00a94a !important; }
+@media (max-width: 640px) {
+  .nimbus-docs-footer { padding: 0 16px; }
+  .nimbus-docs-footer__main { min-height: 76px; flex-direction: column; justify-content: center; text-align: center; gap: 10px; padding: 18px 0; }
+  .nimbus-docs-footer__tagline { text-align: center; }
+  .nimbus-docs-footer__actions { justify-content: center; gap: 20px; }
+  .nimbus-docs-footer__meta { flex-direction: column; justify-content: center; gap: 5px; padding: 12px 0; text-align: center; }
+}
+
+/* Clean up native disclosure controls inside the advanced CPA filters. */
+.y-form-wrap details.advanced > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  list-style: none !important;
+  appearance: none !important;
+}
+.y-form-wrap details.advanced > summary::-webkit-details-marker,
+.y-form-wrap details.advanced > summary::marker,
+.y-form-wrap details.advanced > summary::before {
+  display: none !important;
+  content: none !important;
+}
+.y-form-wrap details.advanced > summary > span:first-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.y-form-wrap details.advanced > summary .advanced-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #666 !important;
+  font: 400 18px/1 var(--font-body) !important;
+}
+.y-form-wrap details.advanced[open] > summary .advanced-icon {
+  transform: rotate(45deg);
+}
+.y-form-wrap .advanced button,
+.y-form-wrap .example-chip {
+  appearance: none;
+  -webkit-appearance: none;
+}
+.y-form-wrap details.advanced > summary::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove redundant document-title banners; each page's own lead heading remains. */
+.md-content__inner > h1:first-child {
+  display: none !important;
+}
+
+/* Keep the collapsed Advanced fields control compact and proportionate. */
+.y-form-wrap details.advanced {
+  margin-top: 8px !important;
+  border-radius: 4px !important;
+}
+.y-form-wrap details.advanced > summary {
+  min-height: 44px !important;
+  padding: 8px 12px !important;
+  line-height: 1.25 !important;
+}
+.y-form-wrap .advanced .section {
+  padding: 10px 12px !important;
+  row-gap: 9px !important;
+}
+@media (max-width: 640px) {
+  .y-form-wrap details.advanced > summary {
+    min-height: 42px !important;
+    padding: 8px 10px !important;
+  }
+  .y-form-wrap .advanced .section {
+    padding: 10px !important;
+    row-gap: 9px !important;
+  }
+}
+
+/* The document-title heading is hidden above, so remove its leftover top offset. */
+.md-content__inner {
+  padding-top: 0 !important;
+}
+
+/* Balance the collapsed Advanced fields container: equal vertical insets, no oversized row. */
+.y-form-wrap details.advanced:not([open]) {
+  padding: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+.y-form-wrap details.advanced:not([open]) > summary {
+  box-sizing: border-box !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  align-items: center !important;
+}
+.y-form-wrap details.advanced:not([open]) > summary > span,
+.y-form-wrap details.advanced:not([open]) > summary .advanced-icon {
+  line-height: 1 !important;
+}
+
+/* Remove the extra gap above Advanced fields; the collapsed box should sit close to the example hint. */
+.y-form-wrap #formSections > .section:first-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+.y-form-wrap details.advanced {
+  margin-top: 0 !important;
+}
+.y-form-wrap #formSections > .section:first-child .field-note {
+  margin-bottom: 0 !important;
+}
+
+/* Keep expanded Advanced fields compact as well, without changing control sizes. */
+.y-form-wrap details.advanced[open] > .section {
+  padding: 10px 12px !important;
+  row-gap: 8px !important;
+}
+.y-form-wrap details.advanced[open] > .section > h2 {
+  margin: 0 0 2px !important;
+  line-height: 1.3 !important;
+}
+.y-form-wrap details.advanced[open] > .section > .section-desc {
+  margin: 0 0 2px !important;
+  line-height: 1.4 !important;
+}
+.y-form-wrap details.advanced[open] .field > label,
+.y-form-wrap details.advanced[open] .field > .field-label {
+  margin-bottom: 4px !important;
+}
+@media (max-width: 640px) {
+  .y-form-wrap details.advanced[open] > .section {
+    padding: 9px 10px !important;
+    row-gap: 8px !important;
+  }
+}
+
+/* CPA page rhythm: override the documentation-wide oversized h2 margins. */
+.md-content__inner > h2 {
+  margin-top: 2.15rem !important;
+  margin-bottom: .7rem !important;
+  padding-bottom: .45rem !important;
+}
+.md-content__inner > h2:first-of-type {
+  margin-top: 1.15rem !important;
+}
+.md-content__inner > p {
+  margin-top: .65rem !important;
+  margin-bottom: .85rem !important;
+}
+.md-content__inner > #cpa-native-form {
+  margin-top: .75rem !important;
+  margin-bottom: 0 !important;
+}
+.md-content__inner > #cpa-native-form + h2 {
+  margin-top: 2.15rem !important;
+}
+.md-content__inner > #cpa-native-form .y-form-wrap .actions {
+  margin-top: 10px !important;
+}
+
+/* The CPA article ends with its disclaimer; remove the docs-wide oversized footer gap. */
+body:has(#cpa-native-form) .md-content {
+  padding-bottom: 1.5rem !important;
+}
