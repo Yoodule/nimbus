@@ -616,13 +616,14 @@ body, .md-container, .md-main, .md-content, .md-sidebar {
   transition: background .18s ease, border-color .18s ease, color .18s ease;
 }
 .md-typeset a.marketing-button-primary {
-  background: #315c4c;
-  color: #fff;
+  background: #00c758;
+  border-color: #00c758;
+  color: #181818;
 }
 .md-typeset a.marketing-button-primary:hover {
-  background: #244b3c;
-  border-color: #244b3c;
-  color: #fff;
+  background: #00a94a;
+  border-color: #00a94a;
+  color: #ffffff;
 }
 .md-typeset a.marketing-button-secondary {
   background: transparent;
@@ -685,18 +686,11 @@ body, .md-container, .md-main, .md-content, .md-sidebar {
   background: #f5f8f5;
   text-align: center;
 }
-.workflow-agent-heading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .55rem;
-  margin-bottom: .25rem;
-}
 .workflow-agent-mark {
   display: block;
-  flex: 0 0 28px;
   width: 28px;
   height: 28px;
+  margin: 0 auto .5rem;
   border-radius: 5px;
   object-fit: contain;
 }
