@@ -678,15 +678,25 @@ body, .md-container, .md-main, .md-content, .md-sidebar {
 }
 .workflow-agent {
   flex: 0 0 32%;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #b9c8bf;
   border-radius: 6px;
   background: #f5f8f5;
+  text-align: center;
+}
+.workflow-agent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin-bottom: .25rem;
 }
 .workflow-agent-mark {
   display: block;
+  flex: 0 0 28px;
   width: 28px;
   height: 28px;
-  margin-bottom: .5rem;
   border-radius: 5px;
   object-fit: contain;
 }

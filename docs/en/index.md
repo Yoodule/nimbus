@@ -10,7 +10,7 @@
     <div class="workflow-visual" aria-label="A workflow connecting apps, an AI agent, and a reviewed outcome">
       <div class="workflow-node"><span class="workflow-node-icon">01</span><strong>Connected apps</strong><small>Context and tools</small></div>
       <div class="workflow-connector" aria-hidden="true"></div>
-      <div class="workflow-agent"><img class="workflow-agent-mark" src="/static/nimbus-logo.svg" alt="Nimbus logo"><strong>Nimbus</strong><small>Plans · acts · checks</small></div>
+      <div class="workflow-agent"><div class="workflow-agent-heading"><img class="workflow-agent-mark" src="/static/nimbus-logo.svg" alt=""><strong>Nimbus</strong></div><small>Plans · acts · checks</small></div>
       <div class="workflow-connector" aria-hidden="true"></div>
       <div class="workflow-node"><span class="workflow-node-icon">02</span><strong>Reviewed outcome</strong><small>Ready for your approval</small></div>
     </div>
