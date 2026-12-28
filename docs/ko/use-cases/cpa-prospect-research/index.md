@@ -127,7 +127,7 @@ title: CPA 회사를 위한 잠재 고객 조사
 </section>
   </div>
 </div>
-<script src="/static/cpa-prospect-results.js?v=9"></script>
+<script src="/static/cpa-prospect-results.js?v=10"></script>
 <script src="/static/cpa-prospect-form.js?v=14"></script>
 <script>
 (function(){

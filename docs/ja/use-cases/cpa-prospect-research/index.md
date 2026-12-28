@@ -127,7 +127,7 @@ title: CPA事務所向け見込み顧客調査
 </section>
   </div>
 </div>
-<script src="/static/cpa-prospect-results.js?v=9"></script>
+<script src="/static/cpa-prospect-results.js?v=10"></script>
 <script src="/static/cpa-prospect-form.js?v=14"></script>
 <script>
 (function(){

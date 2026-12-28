@@ -71,3 +71,14 @@
 .shared-filter span{color:var(--md-default-fg-color--light);font-size:11px}
 .shared-filter strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}
 @media(max-width:700px){.shared-filters{padding:16px}.shared-filter-grid{grid-template-columns:1fr}}
+
+#cpaResultsView .email-enrichment-card{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 18px;padding:18px 20px;border:1px solid #dce9df;border-radius:8px;background:#f7fbf8}
+#cpaResultsView .email-enrichment-copy{min-width:0;max-width:650px}
+#cpaResultsView .email-enrichment-card h3{margin:4px 0 6px;color:#202820;font:600 16px/1.25 Onest,Geist,system-ui,sans-serif}
+#cpaResultsView .email-enrichment-card p{margin:0;color:#68736a;font:400 11px/1.6 Geist,"DM Sans",system-ui,sans-serif}
+#cpaResultsView .email-enrichment-button{flex:0 0 auto;min-height:38px;white-space:nowrap}
+#cpaResultsView .email-enrichment-button:disabled{opacity:.65;cursor:wait}
+#cpaResultsView .email-enrichment-complete{display:block;border-color:#dce9df;background:#f7fbf8}
+#cpaResultsView .email-enrichment-complete strong{display:block;margin:5px 0;color:#202820;font:600 13px/1.4 Onest,Geist,system-ui,sans-serif}
+@media(max-width:760px){#cpaResultsView .email-enrichment-card{align-items:stretch;flex-direction:column;gap:13px;padding:15px}#cpaResultsView .email-enrichment-button{width:100%;white-space:normal}}
+#cpaResultsView .email-enrichment-credit-note{margin-top:7px!important;color:#3f6c4b!important;font-size:10px!important}
