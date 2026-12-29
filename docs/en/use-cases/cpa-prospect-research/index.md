@@ -110,7 +110,7 @@ title: CPA Prospect Research
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">← <span>All campaigns</span></a></div>
+    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">Back to all campaigns</a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> Prospect research</div>
       <h1 id="pageHeading">Your prospect list is taking shape.</h1>
