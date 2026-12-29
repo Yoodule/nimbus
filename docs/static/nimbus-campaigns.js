@@ -3,6 +3,7 @@
   const root = document.getElementById("nimbusCampaigns");
   if (!root) return;
   const search = document.getElementById("nimbusCampaignSearch");
+  const clearButton = document.getElementById("nimbusCampaignClear");
   const grid = document.getElementById("nimbusCampaignGrid");
   const empty = document.getElementById("nimbusCampaignEmpty");
   const emptyTitle = document.getElementById("nimbusCampaignEmptyTitle");
@@ -48,7 +49,8 @@
         '<span class="nimbus-campaign-card__top"><span class="nimbus-campaign-card__mark" aria-hidden="true">↗</span><span class="nimbus-campaign-card__status">' + esc(statusLabel(item.status)) + '</span></span>' +
         '<strong>' + esc(item.campaignName || "Untitled campaign") + '</strong><span class="nimbus-campaign-card__id">' + esc(item.campaignId) + '</span>' +
         '<span class="nimbus-campaign-card__bottom"><span>' + prospects + (prospects === 1 ? " prospect" : " prospects") + '</span><span>' + esc(dateLabel(item.lastOpenedAt)) + '</span></span></a>' +
-        '<button class="nimbus-campaign-card__remove" type="button" data-remove-campaign="' + esc(item.campaignId) + '" aria-label="Remove ' + esc(item.campaignName || "campaign") + ' from this list" title="Remove campaign">Remove</button>' +
+        '<div class="nimbus-campaign-card__actions"><a href="' + esc(url.pathname + url.search) + '">Open campaign <span aria-hidden="true">→</span></a>' +
+        '<button class="nimbus-campaign-card__remove" type="button" data-remove-campaign="' + esc(item.campaignId) + '" aria-label="Remove ' + esc(item.campaignName || "campaign") + ' from this list" title="Remove campaign">Remove</button></div>' +
         '</article>';
     }).join("");
   };
@@ -68,6 +70,18 @@
       render();
     } catch (_) {
       window.alert("Could not update the campaign list. Please check your browser storage settings.");
+    }
+  });
+  clearButton.addEventListener("click", () => {
+    const items = read();
+    if (!items.length) return;
+    if (!window.confirm(clearButton.dataset.confirm || "Clear the recent campaign list?")) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      search.value = "";
+      render();
+    } catch (_) {
+      window.alert("Could not clear the campaign list. Please check your browser storage settings.");
     }
   });
   search.addEventListener("input", render);

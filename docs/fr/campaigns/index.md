@@ -16,10 +16,13 @@ title: Campaigns
       <div><h2 id="nimbusCampaignsTitle">Recently opened</h2><p>Your campaign history is saved in this browser.</p></div>
       <span class="nimbus-campaigns__count" id="nimbusCampaignCount">0 campaigns</span>
     </div>
-    <label class="nimbus-campaigns__search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-      <input id="nimbusCampaignSearch" type="search" placeholder="Search your campaigns..." autocomplete="off"><kbd>/</kbd>
-    </label>
+    <div class="nimbus-campaigns__toolbar">
+      <label class="nimbus-campaigns__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="nimbusCampaignSearch" type="search" placeholder="Search your campaigns..." autocomplete="off"><kbd>/</kbd>
+      </label>
+      <button class="nimbus-campaigns__clear" type="button" id="nimbusCampaignClear" data-confirm="Clear your recent campaign list? This will not delete any campaigns or prospects.">Vider la liste</button>
+    </div>
     <div class="nimbus-campaigns__grid" id="nimbusCampaignGrid" aria-live="polite"></div>
     <div class="nimbus-campaigns__empty" id="nimbusCampaignEmpty" hidden>
       <div class="nimbus-campaigns__empty-icon" aria-hidden="true">↗</div>
@@ -30,4 +33,4 @@ title: Campaigns
   </section>
   <p class="nimbus-campaigns__privacy">This list belongs to this browser. It is not shared with other visitors or devices.</p>
 </div>
-<script src="../../static/nimbus-campaigns.js?v=2"></script>
+<script src="../../static/nimbus-campaigns.js?v=3"></script>
