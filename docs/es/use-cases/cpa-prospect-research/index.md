@@ -110,7 +110,7 @@ title: Investigación de prospectos para firmas CPA
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><a class="back-to-campaigns" href="/campaigns/">Volver a todas las campañas</a></div>
+    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">Volver a todas las campañas</a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> investigación de prospectos</div>
       <h1 id="pageHeading">Su lista de prospectos está tomando forma.</h1>

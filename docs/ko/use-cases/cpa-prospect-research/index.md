@@ -110,7 +110,7 @@ title: CPA 회사를 위한 잠재 고객 조사
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><a class="back-to-campaigns" href="/campaigns/">모든 캠페인으로 돌아가기</a></div>
+    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">모든 캠페인으로 돌아가기</a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> 전망 조사</div>
       <h1 id="pageHeading">귀하의 잠재 고객 목록이 구체화되고 있습니다.</h1>
