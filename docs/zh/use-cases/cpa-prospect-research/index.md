@@ -110,7 +110,7 @@ title: 注册会计师事务所潜在客户研究
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">返回所有营销活动</a></div>
+    <div class="results-navigation"><a class="back-to-campaigns" href="/campaigns/">返回活动列表</a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> 前景研究</div>
       <h1 id="pageHeading">您的潜在客户名单正在形成。</h1>
