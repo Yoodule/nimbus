@@ -76,3 +76,60 @@
 #cpaResultsView .back-to-campaigns{display:inline-flex;align-items:center;gap:8px;margin-right:auto;color:#087b3d;text-decoration:none;font:500 12px/1.2 Onest,Geist,system-ui,sans-serif}
 #cpaResultsView .back-to-campaigns:hover{color:#005b2c;text-decoration:underline}
 #cpaResultsView .results-navigation{justify-content:space-between}
+
+
+/* Campaign workspace navigation: one clear, accessible secondary action. */
+#cpaResultsView .results-navigation {
+  width: min(900px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#cpaResultsView .back-to-campaigns {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  margin: 0 auto 0 0;
+  padding: 0 13px;
+  border: 1px solid #deddd9;
+  border-radius: 6px;
+  background: #fff;
+  color: #343434;
+  text-decoration: none !important;
+  font: 500 12px/1.2 Geist, "DM Sans", system-ui, sans-serif;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+#cpaResultsView .back-to-campaigns:hover {
+  border-color: #b9e8ca;
+  background: #f2fbf5;
+  color: #087b42;
+  text-decoration: none !important;
+}
+#cpaResultsView .back-to-campaigns:active {
+  background: #e8f7ee;
+}
+#cpaResultsView .back-to-campaigns:focus-visible {
+  outline: 2px solid #00a94b;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgba(0, 169, 75, .10);
+}
+#cpaResultsView .back-to-campaigns span {
+  line-height: 1;
+}
+@media (max-width: 760px) {
+  #cpaResultsView .results-navigation {
+    width: calc(100% - 32px);
+    padding: 18px 4px 0;
+    gap: 10px;
+  }
+  #cpaResultsView .back-to-campaigns {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+}
