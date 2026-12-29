@@ -43,12 +43,33 @@
       const url = new URL(item.url || "../use-cases/cpa-prospect-research/", window.location.href);
       url.searchParams.set("campaignId", item.campaignId);
       const prospects = Math.max(0, Number(item.prospectCount) || 0);
-      return '<a class="nimbus-campaign-card" href="' + esc(url.pathname + url.search) + '">' +
+      return '<article class="nimbus-campaign-card-wrap">' +
+        '<a class="nimbus-campaign-card" href="' + esc(url.pathname + url.search) + '">' +
         '<span class="nimbus-campaign-card__top"><span class="nimbus-campaign-card__mark" aria-hidden="true">↗</span><span class="nimbus-campaign-card__status">' + esc(statusLabel(item.status)) + '</span></span>' +
         '<strong>' + esc(item.campaignName || "Untitled campaign") + '</strong><span class="nimbus-campaign-card__id">' + esc(item.campaignId) + '</span>' +
-        '<span class="nimbus-campaign-card__bottom"><span>' + prospects + (prospects === 1 ? " prospect" : " prospects") + '</span><span>' + esc(dateLabel(item.lastOpenedAt)) + '</span></span></a>';
+        '<span class="nimbus-campaign-card__bottom"><span>' + prospects + (prospects === 1 ? " prospect" : " prospects") + '</span><span>' + esc(dateLabel(item.lastOpenedAt)) + '</span></span></a>' +
+        '<button class="nimbus-campaign-card__remove" type="button" data-remove-campaign="' + esc(item.campaignId) + '" aria-label="Remove ' + esc(item.campaignName || "campaign") + ' from this list" title="Remove campaign">Remove</button>' +
+        '</article>';
     }).join("");
   };
+  grid.addEventListener("click", event => {
+    const button = event.target.closest("[data-remove-campaign]");
+    if (!button) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const campaignId = button.getAttribute("data-remove-campaign");
+    const item = read().find(entry => String(entry.campaignId) === campaignId);
+    if (!item) return;
+    const name = item.campaignName || "this campaign";
+    if (!window.confirm('Remove "' + name + '" from this browser’s campaign list? This will not delete its campaign data or prospects.')) return;
+    const remaining = read().filter(entry => String(entry.campaignId) !== campaignId);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
+      render();
+    } catch (_) {
+      window.alert("Could not update the campaign list. Please check your browser storage settings.");
+    }
+  });
   search.addEventListener("input", render);
   search.addEventListener("keydown", event => { if (event.key === "Escape") { search.value = ""; render(); } });
   document.addEventListener("keydown", event => {

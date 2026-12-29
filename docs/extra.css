@@ -1484,6 +1484,7 @@ body:has(#cpa-native-form) .md-content {
 .nimbus-campaigns__search input::placeholder{color:#a09c94}
 .nimbus-campaigns__search kbd{padding:2px 6px;border:1px solid #e8e6e1;border-radius:3px;color:#9b978f;font:11px var(--font-body);background:#faf9f7}
 .nimbus-campaigns__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.nimbus-campaign-card-wrap{position:relative;min-width:0}
 .nimbus-campaign-card{display:flex;flex-direction:column;min-width:0;min-height:156px;padding:17px 18px 14px;border:1px solid #e8e6e1;border-radius:5px;background:#fff;color:#181818!important;text-decoration:none!important;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
 .nimbus-campaign-card:hover{border-color:#b9d9c4;color:#181818!important;transform:translateY(-2px);box-shadow:0 8px 24px rgba(24,24,24,.045)}
 .nimbus-campaign-card__top,.nimbus-campaign-card__bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -1500,3 +1501,9 @@ body:has(#cpa-native-form) .md-content {
 .nimbus-campaigns__empty-link{margin-top:15px;color:#008f43!important;font-size:12px;font-weight:600;text-decoration:none}
 .nimbus-campaigns__privacy{margin:14px 0 0!important;color:#a09c94!important;font-size:10px!important}
 @media(max-width:640px){.nimbus-campaigns{padding-top:.2rem}.nimbus-campaigns__heading{align-items:flex-start;flex-direction:column;gap:17px;padding:.8rem 0 1.6rem}.nimbus-campaigns__heading h1{font-size:39px!important}.nimbus-campaigns__create{min-height:41px}.nimbus-campaigns__section{padding-top:1.5rem}.nimbus-campaigns__section-head{align-items:flex-start}.nimbus-campaigns__grid{grid-template-columns:1fr;gap:10px}.nimbus-campaign-card{min-height:148px}.nimbus-campaigns__search kbd{display:none}}
+
+.nimbus-campaign-card__remove{position:absolute;top:13px;right:13px;z-index:2;min-height:27px;padding:0 8px;border:1px solid #e8e6e1;border-radius:4px;background:#fff;color:#77736c;font:500 10px/1 var(--font-body);cursor:pointer;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.nimbus-campaign-card__remove:hover{border-color:#e5b8b3;background:#fff8f7;color:#b42318}
+.nimbus-campaign-card__remove:focus-visible{outline:2px solid #00a94a;outline-offset:2px}
+
+.nimbus-campaign-card__top{padding-right:62px}

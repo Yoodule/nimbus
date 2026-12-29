@@ -30,4 +30,4 @@ title: Campaigns
   </section>
   <p class="nimbus-campaigns__privacy">This list belongs to this browser. It is not shared with other visitors or devices.</p>
 </div>
-<script src="../../static/nimbus-campaigns.js?v=1"></script>
+<script src="../../static/nimbus-campaigns.js?v=2"></script>
