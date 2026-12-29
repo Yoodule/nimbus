@@ -5,6 +5,7 @@ copyright: Built by <a href="https://www.linkedin.com/in/sundayj1213/?utm_source
 
 extra_css:
   - static/nimbus-original.css
+  - static/cpa-prospect-results-v9.css
   - extra.css
 
 # Pagefind's UI is loaded by overrides/main.html (extrahead + extrafooter

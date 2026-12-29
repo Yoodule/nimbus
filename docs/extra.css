@@ -1495,7 +1495,7 @@ body:has(#cpa-native-form) .md-content {
 .nimbus-campaign-card__top,.nimbus-campaign-card__bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nimbus-campaign-card__mark{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:4px;background:#eff8f1;color:#008f43;font-size:15px}
 .nimbus-campaign-card__status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:3px;background:#f3f2ef;color:#66615b;font-size:10px;font-weight:600}
-.nimbus-campaign-card strong{display:block;margin-top:15px;overflow:hidden;color:#242424;font:600 15px/1.35 var(--font-display);letter-spacing:-.015em;text-overflow:ellipsis;white-space:nowrap}
+.nimbus-campaign-card strong{display:block;margin-top:15px;overflow:visible;color:#242424;font:600 15px/1.45 var(--font-display);letter-spacing:-.015em;white-space:normal;overflow-wrap:anywhere}
 .nimbus-campaign-card__id{margin-top:4px;color:#a09c94;font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nimbus-campaign-card__bottom{margin-top:auto;padding-top:15px;color:#77736c;font-size:11px}
 .nimbus-campaigns__empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;margin-top:16px;padding:32px 20px;border:1px dashed #dedbd4;border-radius:5px;background:rgba(255,255,255,.55);text-align:center}
