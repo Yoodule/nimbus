@@ -12,6 +12,18 @@ window.initCpaResults=(campaignId)=>{
  const intro=document.getElementById("pageIntro");
  const api="https://finer-dog-88001-5678.box.upstash.dev/webhook/";
  const sharedView=new URLSearchParams(window.location.search).get("shared")==="1";
+ const campaignStorageKey="nimbus.recentCampaigns.v1";
+ const rememberCampaign=(details={},touch=false)=>{
+  try{
+   const saved=JSON.parse(window.localStorage.getItem(campaignStorageKey)||"[]");
+   const items=Array.isArray(saved)?saved:[];
+   const previous=items.find(item=>item&&item.campaignId===campaignId)||{};
+   const next={...previous,...details,campaignId,url:window.location.pathname,lastOpenedAt:touch?new Date().toISOString():(previous.lastOpenedAt||new Date().toISOString())};
+   const updated=[next,...items.filter(item=>item&&item.campaignId!==campaignId)].slice(0,50);
+   window.localStorage.setItem(campaignStorageKey,JSON.stringify(updated));
+  }catch(storageError){}
+ };
+ rememberCampaign({status:"Opening"},true);
  let stopped=false,polling=false,attempts=0,currentData=null,allLeads=[],selected=new Set(),searchTerm="";
  // Never let a previous campaign's polling loop paint into the current view.
  root.innerHTML="";
@@ -54,13 +66,13 @@ window.initCpaResults=(campaignId)=>{
  };
  const renderWorkspace=data=>{
   currentData=data;allLeads=Array.isArray(data.leads)?data.leads.map(x=>parseJson(x)):[];selected.clear();
-  statusCard.style.display="none";heading.textContent=sharedView?"Shared prospect results":"Your prospects are ready.";intro.textContent=sharedView?"Review the prospect list and the search criteria used to build it.":"Review the matching people and companies below. Refine the filters, edit message drafts and export your list.";
+  statusCard.style.display="none";heading.textContent=sharedView?"Shared prospect results":"Your prospects are ready.";intro.textContent=sharedView?"Review the prospect list and the search criteria used to build it.":data.status==="partial"?"Your search has finished with a partial result. The prospects that passed your criteria are available below; you can review, export or refine the search.":"Review the matching people and companies below. Refine the filters, edit message drafts and export your list.";
   const visibleFilterKeys=new Set(["industry","employeeCount","geography","keywords","annualRevenue","companyType","yearFounded","technologies","exclusions","jobTitles","seniority","department","contactLocation","emailStatus","linkedinAvailability","leadTarget","maxContactsPerCompany"]);
   const filterSummary=Object.entries(data.filters||{}).filter(([key,value])=>visibleFilterKeys.has(key)&&value!==null&&value!==undefined&&String(Array.isArray(value)?value.join(", "):value).trim()!=="").map(([key,value])=>'<div class="shared-filter"><span>'+esc(key.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase()))+'</span><strong>'+esc(Array.isArray(value)?value.join(", "):value)+'</strong></div>').join("");
   const sharedFilters=sharedView?'<section class="shared-filters"><div class="workspace-eyebrow">SEARCH CRITERIA</div><h3>Campaign filters</h3><div class="shared-filter-grid">'+(filterSummary||'<p class="muted">No additional filters were saved for this campaign.</p>')+'</div></section>':"";
   const actions=sharedView?'<span class="shared-view-label">Shared · Read only</span><button class="workspace-button primary" id="workspaceExport">Export CSV</button>':'<button class="workspace-button" id="workspaceShare">Share results</button><button class="workspace-button" id="workspaceFilters">Edit filters</button><button class="workspace-button" id="workspaceTemplates">Message templates</button><button class="workspace-button primary" id="workspaceExport">Export CSV</button>';
   const selectionHead=sharedView?"":'<th><input class="workspace-check" id="workspaceSelectAll" type="checkbox" aria-label="Select all"></th>';
-  root.innerHTML='<div class="lead-workspace"><div class="workspace-heading"><div><div class="workspace-eyebrow">PROSPECT RESEARCH</div><h2>'+esc(data.campaignName||"Campaign results")+'</h2><p id="workspaceSummary">'+allLeads.length+' prospects found</p></div><div class="workspace-heading-actions">'+actions+'</div></div>'+sharedFilters+'<div class="workspace-body"><div class="workspace-toolbar"><label class="workspace-search"><input id="workspaceSearch" type="search" placeholder="Search people, companies, email or location"></label>'+(sharedView?'':'<span class="workspace-selection" id="workspaceSelected">0 selected</span>')+'<span class="workspace-selection" id="workspaceCount">'+allLeads.length+' prospects</span>'+(sharedView?'':'<button class="workspace-button" id="workspaceExportSelected">Export selected</button>')+'</div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr>'+selectionHead+'<th>Person</th><th>Company</th><th>Location</th><th>Work email</th><th>LinkedIn</th><th>Email status</th><th>Review status</th><th>Source</th></tr></thead><tbody id="workspaceRows"></tbody></table></div><div class="workspace-footer"><span id="workspaceCountFooter">'+allLeads.length+' prospects · Research complete</span><span>'+(sharedView?'Shared read-only results. Campaign settings cannot be changed from this link.':'Sending is disabled. Review and export your list.')+'</span></div></div></div><div class="workspace-panel-backdrop" id="workspacePanelBackdrop"><aside class="workspace-panel" role="dialog" aria-modal="true" aria-labelledby="workspacePanelTitle"><div class="workspace-panel-heading"><div><h3 id="workspacePanelTitle">Campaign settings</h3><p>Update your search criteria and outreach drafts.</p></div><button class="workspace-panel-close" id="workspacePanelClose" aria-label="Close">×</button></div><div id="workspacePanelContent"></div><div class="workspace-panel-actions"><button class="workspace-button" id="workspacePanelCancel">Close</button><button class="workspace-button" id="workspaceSave">Save changes</button><button class="workspace-button primary" id="workspaceRerun">Run search again</button></div></aside></div>';
+  root.innerHTML='<div class="lead-workspace"><div class="workspace-heading"><div><div class="workspace-eyebrow">PROSPECT RESEARCH</div><h2>'+esc(data.campaignName||"Campaign results")+'</h2><p id="workspaceSummary">'+allLeads.length+' prospects found</p></div><div class="workspace-heading-actions">'+actions+'</div></div>'+sharedFilters+'<div class="workspace-body"><div class="workspace-toolbar"><label class="workspace-search"><input id="workspaceSearch" type="search" placeholder="Search people, companies, email or location"></label>'+(sharedView?'':'<span class="workspace-selection" id="workspaceSelected">0 selected</span>')+'<span class="workspace-selection" id="workspaceCount">'+allLeads.length+' prospects</span>'+(sharedView?'':'<button class="workspace-button" id="workspaceExportSelected">Export selected</button>')+'</div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr>'+selectionHead+'<th>Person</th><th>Company</th><th>Location</th><th>Work email</th><th>LinkedIn</th><th>Email status</th><th>Review status</th><th>Source</th></tr></thead><tbody id="workspaceRows"></tbody></table></div><div class="workspace-footer"><span id="workspaceCountFooter">'+allLeads.length+' prospects · '+(data.status==="partial"?'Partial results · search finished':'Research complete')+'</span><span>'+(sharedView?'Shared read-only results. Campaign settings cannot be changed from this link.':'Sending is disabled. Review and export your list.')+'</span></div></div></div><div class="workspace-panel-backdrop" id="workspacePanelBackdrop"><aside class="workspace-panel" role="dialog" aria-modal="true" aria-labelledby="workspacePanelTitle"><div class="workspace-panel-heading"><div><h3 id="workspacePanelTitle">Campaign settings</h3><p>Update your search criteria and outreach drafts.</p></div><button class="workspace-panel-close" id="workspacePanelClose" aria-label="Close">×</button></div><div id="workspacePanelContent"></div><div class="workspace-panel-actions"><button class="workspace-button" id="workspacePanelCancel">Close</button><button class="workspace-button" id="workspaceSave">Save changes</button><button class="workspace-button primary" id="workspaceRerun">Run search again</button></div></aside></div>';
   if(!sharedView){
    document.getElementById("workspaceFilters").addEventListener("click",()=>openPanel("filters"));
    document.getElementById("workspaceTemplates").addEventListener("click",()=>openPanel("templates"));
@@ -141,7 +153,9 @@ window.initCpaResults=(campaignId)=>{
  const loadResults=async state=>{
   setStatus("Loading your prospect list","The search is complete. We’re opening your results workspace.");
   const data=await getResults();if(!isCurrentRun())return;if(data.ok===false)throw new Error(data.errorMessage||data.message||"Could not load this campaign.");
-  data.status=state.status||data.status;renderWorkspace(data);
+  data.status=state.status||data.status;
+  rememberCampaign({campaignName:data.campaignName||"Campaign results",status:data.status||"Saved",prospectCount:Array.isArray(data.leads)?data.leads.length:(data.leadCount||0)});
+  renderWorkspace(data);
   if(data.status==="failed"){statusCard.style.display="block";setStatus("The search finished without qualifying prospects","Your brief was processed, but no prospects passed the current matching and validation checks.","You can update the filters and run the search again.");}
  };
  const poll=async()=>{
@@ -157,7 +171,8 @@ window.initCpaResults=(campaignId)=>{
      return;
     }
     if(state.ok){
-     if(["leads_researched","completed","complete"].includes(state.status)){await loadResults(state);stopped=true;return;}
+     rememberCampaign({status:state.status||"Processing"});
+     if(["leads_researched","completed","complete","partial"].includes(String(state.status||"").toLowerCase())){await loadResults(state);stopped=true;return;}
      if(["searching","processing","running"].includes(state.status))setStatus("Researching matching prospects","We’re searching for relevant people and companies, then checking the results against your brief.","Search in progress · This page refreshes automatically.");
      else setStatus("Preparing your search","Your brief has been received. We’re getting the research ready.","Campaign status: "+String(state.status||"processing"));
     }else setStatus("Preparing your search","Your brief has been received. We’re organising the search criteria before prospect research begins.","You don’t need to submit the form again.");
