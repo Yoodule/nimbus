@@ -98,6 +98,7 @@ plugins:
           build: true
           nav_translations:
             Home: 홈
+            Campaigns: 캠페인
             Use cases: 사용 사례
             Product overview: 제품 개요
             Download: 다운로드
@@ -113,6 +114,7 @@ plugins:
           build: true
           nav_translations:
             Home: Inicio
+            Campaigns: Campañas
             Use cases: Casos de uso
             Product overview: Descripción del producto
             Download: Descarga
@@ -128,6 +130,7 @@ plugins:
           build: true
           nav_translations:
             Home: Accueil
+            Campaigns: Campagnes
             Use cases: Cas d’usage
             Product overview: Présentation du produit
             Download: Téléchargement
@@ -143,6 +146,7 @@ plugins:
           build: true
           nav_translations:
             Home: ホーム
+            Campaigns: キャンペーン
             Use cases: ユースケース
             Product overview: 製品概要
             Download: ダウンロード
@@ -158,6 +162,7 @@ plugins:
           build: true
           nav_translations:
             Home: 首页
+            Campaigns: 活动
             Use cases: 使用场景
             Product overview: 产品概览
             Download: 下载
@@ -189,6 +194,7 @@ hooks:
 # from the nav_translations block inside each language entry above.
 nav:
   - Home: en/index.md
+  - Campaigns: en/campaigns/index.md
   - Use cases:
       - Overview: en/use-cases/index.md
       - CPA prospect research: en/use-cases/cpa-prospect-research/index.md

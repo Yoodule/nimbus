@@ -12,6 +12,18 @@ window.initCpaResults=(campaignId)=>{
  const intro=document.getElementById("pageIntro");
  const api="https://finer-dog-88001-5678.box.upstash.dev/webhook/";
  const sharedView=new URLSearchParams(window.location.search).get("shared")==="1";
+ const campaignStorageKey="nimbus.recentCampaigns.v1";
+ const rememberCampaign=(details={},touch=false)=>{
+  try{
+   const saved=JSON.parse(window.localStorage.getItem(campaignStorageKey)||"[]");
+   const items=Array.isArray(saved)?saved:[];
+   const previous=items.find(item=>item&&item.campaignId===campaignId)||{};
+   const next={...previous,...details,campaignId,url:window.location.pathname,lastOpenedAt:touch?new Date().toISOString():(previous.lastOpenedAt||new Date().toISOString())};
+   const updated=[next,...items.filter(item=>item&&item.campaignId!==campaignId)].slice(0,50);
+   window.localStorage.setItem(campaignStorageKey,JSON.stringify(updated));
+  }catch(storageError){}
+ };
+ rememberCampaign({status:"Opening"},true);
  let stopped=false,polling=false,attempts=0,currentData=null,allLeads=[],selected=new Set(),searchTerm="";
  // Never let a previous campaign's polling loop paint into the current view.
  root.innerHTML="";
@@ -141,7 +153,9 @@ window.initCpaResults=(campaignId)=>{
  const loadResults=async state=>{
   setStatus("Loading your prospect list","The search is complete. We’re opening your results workspace.");
   const data=await getResults();if(!isCurrentRun())return;if(data.ok===false)throw new Error(data.errorMessage||data.message||"Could not load this campaign.");
-  data.status=state.status||data.status;renderWorkspace(data);
+  data.status=state.status||data.status;
+  rememberCampaign({campaignName:data.campaignName||"Campaign results",status:data.status||"Saved",prospectCount:Array.isArray(data.leads)?data.leads.length:(data.leadCount||0)});
+  renderWorkspace(data);
   if(data.status==="failed"){statusCard.style.display="block";setStatus("The search finished without qualifying prospects","Your brief was processed, but no prospects passed the current matching and validation checks.","You can update the filters and run the search again.");}
  };
  const poll=async()=>{
@@ -157,6 +171,7 @@ window.initCpaResults=(campaignId)=>{
      return;
     }
     if(state.ok){
+     rememberCampaign({status:state.status||"Processing"});
      if(["leads_researched","completed","complete"].includes(state.status)){await loadResults(state);stopped=true;return;}
      if(["searching","processing","running"].includes(state.status))setStatus("Researching matching prospects","We’re searching for relevant people and companies, then checking the results against your brief.","Search in progress · This page refreshes automatically.");
      else setStatus("Preparing your search","Your brief has been received. We’re getting the research ready.","Campaign status: "+String(state.status||"processing"));
