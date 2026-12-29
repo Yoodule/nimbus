@@ -110,7 +110,7 @@ title: Recherche de prospects pour cabinets CPA
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><a class="back-to-campaigns" href="/campaigns/">← <span>Toutes les campagnes</span></a><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button></div>
+    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">← <span>Toutes les campagnes</span></a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> Recherche de prospects</div>
       <h1 id="pageHeading">Votre liste de prospects prend forme.</h1>
