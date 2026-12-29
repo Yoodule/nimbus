@@ -110,7 +110,7 @@ title: CPA事務所向け見込み顧客調査
   <div id="cpaResultsMount">
 <section id="cpaResultsView" class="cpa-results-view" hidden>
   <main class="shell">
-    <div class="results-navigation"><a class="back-to-campaigns" href="/campaigns/">キャンペーンに戻る</a></div>
+    <div class="results-navigation"><button id="backToCpaForm" class="back-to-form" type="button" aria-label="Back to search form" title="Back to search form"><span aria-hidden="true">←</span></button><a class="back-to-campaigns" href="/campaigns/">キャンペーンに戻る</a></div>
     <section class="intro">
       <div class="kicker"><span class="kicker-dot"></span> 展望調査</div>
       <h1 id="pageHeading">見込み客リストが形になりつつあります。</h1>
