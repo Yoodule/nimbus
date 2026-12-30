@@ -11,6 +11,8 @@ window.initCpaResults=(campaignId)=>{
  const heading=document.getElementById("pageHeading");
  const intro=document.getElementById("pageIntro");
  const api="https://finer-dog-88001-5678.box.upstash.dev/webhook/";
+ const taskApi="https://finer-dog-88001-3000.box.upstash.dev/api/tasks/";
+ const campaignTaskApi="https://finer-dog-88001-3000.box.upstash.dev/api/tasks/campaign/";
  const sharedView=new URLSearchParams(window.location.search).get("shared")==="1";
  const campaignStorageKey="nimbus.recentCampaigns.v1";
  const rememberCampaign=(details={},touch=false)=>{
@@ -24,7 +26,7 @@ window.initCpaResults=(campaignId)=>{
   }catch(storageError){}
  };
  rememberCampaign({status:"Opening"},true);
- let stopped=false,polling=false,attempts=0,currentData=null,allLeads=[],selected=new Set(),searchTerm="";
+ let stopped=false,polling=false,attempts=0,currentData=null,allLeads=[],selected=new Set(),searchTerm="",agentViewTimer=null,agentRequestSeq=0,selectedAgentTaskId="",agentTasks=[],agentTasksLoaded=false,agentTasksLoading=false;
  // Never let a previous campaign's polling loop paint into the current view.
  root.innerHTML="";
  statusCard.style.display="block";
@@ -58,6 +60,61 @@ window.initCpaResults=(campaignId)=>{
   const emptyReason=String(currentData?.filters?.clientOffer||"").trim()?"No message draft was saved for this prospect":"Not generated: add your offer to create personalised drafts";
   return entries.length?'<div class="workspace-message-sequence">'+entries.map(item=>'<div class="workspace-message"><span>'+esc(item.label)+'</span><p>'+esc(item.message)+'</p></div>').join("")+'</div>':'<span class="muted workspace-message-empty">'+esc(emptyReason)+'</span>';
  };
+ const leadKeyOf=lead=>String(lead?.["LinkedIn URL"]||lead?.["Work Email"]||lead?.["Company Name"]+"|"+lead?.["First Name"]+"|"+lead?.["Last Name"]||"");
+ const agentTaskName=(task,index)=>{const title=String(task?.title||"").trim();return !title||title==="Nimbus agent execution"?("Agent run "+(index+1)):title;};
+ const stopAgentPolling=()=>{if(agentViewTimer){clearTimeout(agentViewTimer);agentViewTimer=null;}agentRequestSeq++;};
+ const activeAgentTask=()=>agentTasks.find(task=>String(task.id)===selectedAgentTaskId)||null;
+ const loadAgentConversation=async task=>{
+  const taskId=String(task?.id||""),requestId=++agentRequestSeq;
+  const feed=document.getElementById("agentConversationFeed"),state=document.getElementById("agentTaskState");
+  if(!feed||!taskId)return;
+  feed.innerHTML='<div class="agent-empty">Loading the saved Gateway conversation…</div>';
+  try{
+   const response=await fetch(taskApi+encodeURIComponent(taskId)+"?include=progressLogFull",{cache:"no-store"});
+   let detail={};try{detail=await response.json();}catch{}
+   if(requestId!==agentRequestSeq||!document.getElementById("agentConversationFeed"))return;
+   if(!response.ok)throw new Error(response.status===404?"No saved Gateway task was found for this run.":(detail.error||"Could not load the agent conversation."));
+   if(state)state.textContent=String(detail.status||task.status||"unknown").replace(/_/g," ");
+   const entries=Array.isArray(detail.progressLog)?detail.progressLog:(Array.isArray(detail.progress_log)?detail.progress_log:[]);
+   const logHtml=entries.map(entry=>{const message=String(entry?.message||entry?.text||"").trim();if(!message)return "";const stamp=Number(entry?.ts||entry?.timestamp||0);const time=stamp?new Date(stamp).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"";return '<article class="agent-log-entry"><div><span>'+esc(String(entry?.event_type||"progress").replace(/_/g," "))+'</span><time>'+esc(time)+'</time></div><p>'+esc(message)+'</p></article>';}).join("");
+   const finalResult=detail.result!==undefined&&detail.result!==null?'<details class="agent-final-result"><summary>Final result</summary><pre>'+esc(JSON.stringify(detail.result,null,2).slice(0,16000))+'</pre></details>':"";
+   feed.innerHTML=(logHtml||'<div class="agent-empty">No progress entries have been saved yet.</div>')+finalResult;
+   if(["running","working","pending_approval","input_required"].includes(String(detail.status||"").toLowerCase()))agentViewTimer=setTimeout(()=>loadAgentConversation(task),2500);
+  }catch(error){if(requestId!==agentRequestSeq)return;if(state)state.textContent="Unavailable";feed.innerHTML='<div class="agent-empty">'+esc(error.message||"Could not load this conversation.")+'</div>';}
+ };
+ const loadCampaignAgentTasks=async()=>{
+  if(agentTasksLoading)return;
+  agentTasksLoading=true;
+  const panel=document.getElementById("workspaceAgentPanel");
+  if(panel)panel.innerHTML='<div class="agent-empty">Loading agent activity for this campaign…</div>';
+  try{
+   const response=await fetch(campaignTaskApi+encodeURIComponent(campaignId),{cache:"no-store"});
+   let data={};try{data=await response.json();}catch{}
+   if(!response.ok)throw new Error(data.error||"Could not load campaign agent activity.");
+   agentTasks=Array.isArray(data.items)?data.items:[];
+   agentTasksLoaded=true;
+   renderAgentActivity();
+  }catch(error){
+   if(panel)panel.innerHTML='<div class="agent-empty">'+esc(error.message||"Could not load campaign agent activity.")+'</div>';
+  }finally{agentTasksLoading=false;}
+ };
+ const renderAgentActivity=()=>{
+  const panel=document.getElementById("workspaceAgentPanel");if(!panel)return;
+  if(!agentTasksLoaded){loadCampaignAgentTasks();return;}
+  const items=agentTasks;
+  if(!items.length){stopAgentPolling();panel.innerHTML='<div class="agent-empty"><strong>No agent conversations saved for this campaign yet</strong><p>When Nimbus runs with this campaign ID, its progress and final responses will appear here automatically.</p></div>';return;}
+  if(!items.some(task=>String(task.id)===selectedAgentTaskId))selectedAgentTaskId=String(items[items.length-1].id);
+  const active=activeAgentTask()||items[items.length-1];
+  panel.innerHTML='<div class="agent-activity-layout"><aside class="agent-prospect-list"><div class="agent-list-heading"><strong>Agent runs</strong><span>'+items.length+'</span></div>'+items.map((task,i)=>'<button type="button" class="agent-prospect '+(String(task.id)===selectedAgentTaskId?'active':'')+'" data-agent-task="'+esc(task.id)+'"><strong>'+esc(agentTaskName(task,i))+'</strong><span>'+esc(String(task.status||"unknown").replace(/_/g," "))+'</span><small>'+esc(task.runAt?new Date(task.runAt).toLocaleString():"Campaign execution")+'</small></button>').join("")+'</aside><section class="agent-conversation" aria-live="polite"><div class="agent-conversation-heading"><div><span class="workspace-eyebrow">NIMBUS AGENT</span><h3>'+esc(agentTaskName(active,items.indexOf(active)))+'</h3><p>Campaign agent execution</p></div><span class="agent-task-state" id="agentTaskState">'+esc(String(active.status||"Loading history…").replace(/_/g," "))+'</span></div><div class="agent-conversation-feed" id="agentConversationFeed"><div class="agent-empty">Loading the saved Gateway conversation…</div></div></section></div>';
+  panel.querySelectorAll("[data-agent-task]").forEach(button=>button.addEventListener("click",()=>{selectedAgentTaskId=button.dataset.agentTask;stopAgentPolling();renderAgentActivity();}));
+  loadAgentConversation(active);
+ };
+ const setWorkspaceTab=tab=>{
+  const prospects=document.getElementById("workspaceProspectsPanel"),agents=document.getElementById("workspaceAgentPanel");if(!prospects||!agents)return;
+  prospects.hidden=tab!=="prospects";agents.hidden=tab!=="agents";
+  document.querySelectorAll("[data-workspace-tab]").forEach(button=>button.classList.toggle("active",button.dataset.workspaceTab===tab));
+  if(tab==="agents")renderAgentActivity();else stopAgentPolling();
+ };
  const renderRows=()=>{
   const rows=filteredLeads();
   const body=rows.map((lead,i)=>{
@@ -72,14 +129,14 @@ window.initCpaResults=(campaignId)=>{
   document.querySelectorAll(".lead-select").forEach(el=>el.addEventListener("change",()=>{const k=el.dataset.key;if(el.checked)selected.add(k);else selected.delete(k);const s=document.getElementById("workspaceSelected");if(s)s.textContent=selected.size+" selected";}));
  };
  const renderWorkspace=data=>{
-  currentData=data;allLeads=Array.isArray(data.leads)?data.leads.map(x=>parseJson(x)):[];selected.clear();
+  stopAgentPolling();agentTasks=[];agentTasksLoaded=false;selectedAgentTaskId="";currentData=data;allLeads=Array.isArray(data.leads)?data.leads.map(x=>parseJson(x)):[];selected.clear();
   statusCard.style.display="none";heading.textContent=sharedView?"Shared prospect results":"Your prospects are ready.";intro.textContent=sharedView?"Review the prospect list and the search criteria used to build it.":data.status==="partial"?"Your search has finished with a partial result. The prospects that passed your criteria are available below; you can review, export or refine the search.":"Review the matching people and companies below. Refine the filters, edit message drafts and export your list.";
   const visibleFilterKeys=new Set(["industry","employeeCount","geography","keywords","annualRevenue","companyType","yearFounded","technologies","exclusions","jobTitles","seniority","department","contactLocation","emailStatus","linkedinAvailability","leadTarget","maxContactsPerCompany"]);
   const filterSummary=Object.entries(data.filters||{}).filter(([key,value])=>visibleFilterKeys.has(key)&&value!==null&&value!==undefined&&String(Array.isArray(value)?value.join(", "):value).trim()!=="").map(([key,value])=>'<div class="shared-filter"><span>'+esc(key.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase()))+'</span><strong>'+esc(Array.isArray(value)?value.join(", "):value)+'</strong></div>').join("");
   const sharedFilters=sharedView?'<section class="shared-filters"><div class="workspace-eyebrow">SEARCH CRITERIA</div><h3>Campaign filters</h3><div class="shared-filter-grid">'+(filterSummary||'<p class="muted">No additional filters were saved for this campaign.</p>')+'</div></section>':"";
   const actions=sharedView?'<span class="shared-view-label">Shared · Read only</span><button class="workspace-button primary" id="workspaceExport">Export CSV</button>':'<button class="workspace-button" id="workspaceShare">Share results</button><button class="workspace-button" id="workspaceFilters">Edit filters</button><button class="workspace-button" id="workspaceTemplates">Message templates</button><button class="workspace-button primary" id="workspaceExport">Export CSV</button>';
   const selectionHead=sharedView?"":'<th><input class="workspace-check" id="workspaceSelectAll" type="checkbox" aria-label="Select all"></th>';
-  root.innerHTML='<div class="lead-workspace"><div class="workspace-heading"><div><div class="workspace-eyebrow">PROSPECT RESEARCH</div><h2>'+esc(data.campaignName||"Campaign results")+'</h2><p id="workspaceSummary">'+allLeads.length+' prospects found</p></div><div class="workspace-heading-actions">'+actions+'</div></div>'+sharedFilters+'<div class="workspace-body"><div class="workspace-toolbar"><label class="workspace-search"><input id="workspaceSearch" type="search" placeholder="Search people, companies, email or location"></label>'+(sharedView?'':'<span class="workspace-selection" id="workspaceSelected">0 selected</span>')+'<span class="workspace-selection" id="workspaceCount">'+allLeads.length+' prospects</span>'+(sharedView?'':'<button class="workspace-button" id="workspaceExportSelected">Export selected</button>')+'</div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr>'+selectionHead+'<th>Person</th><th>Company</th><th>Location</th><th>Work email</th><th>LinkedIn</th><th>Email messages</th><th>LinkedIn messages</th><th>Email status</th><th>Review status</th><th>Source</th></tr></thead><tbody id="workspaceRows"></tbody></table></div><div class="workspace-footer"><span id="workspaceCountFooter">'+allLeads.length+' prospects · '+(data.status==="partial"?'Partial results · search finished':'Research complete')+'</span><span>'+(sharedView?'Shared read-only results. Campaign settings cannot be changed from this link.':'Sending is disabled. Review and export your list.')+'</span></div></div></div><div class="workspace-panel-backdrop" id="workspacePanelBackdrop"><aside class="workspace-panel" role="dialog" aria-modal="true" aria-labelledby="workspacePanelTitle"><div class="workspace-panel-heading"><div><h3 id="workspacePanelTitle">Campaign settings</h3><p>Update your search criteria and outreach drafts.</p></div><button class="workspace-panel-close" id="workspacePanelClose" aria-label="Close">×</button></div><div id="workspacePanelContent"></div><div class="workspace-panel-actions"><button class="workspace-button" id="workspacePanelCancel">Close</button><button class="workspace-button" id="workspaceSave">Save changes</button><button class="workspace-button primary" id="workspaceRerun">Run search again</button></div></aside></div>';
+  root.innerHTML='<div class="lead-workspace"><div class="workspace-heading"><div><div class="workspace-eyebrow">PROSPECT RESEARCH</div><h2>'+esc(data.campaignName||"Campaign results")+'</h2><p id="workspaceSummary">'+allLeads.length+' prospects found</p></div><div class="workspace-heading-actions">'+actions+'</div></div>'+sharedFilters+'<nav class="workspace-tabs" aria-label="Campaign views"><button type="button" class="workspace-tab active" data-workspace-tab="prospects">Prospects</button><button type="button" class="workspace-tab" data-workspace-tab="agents">Agent activity'+'</button></nav><div id="workspaceProspectsPanel"><div class="workspace-body"><div class="workspace-toolbar"><label class="workspace-search"><input id="workspaceSearch" type="search" placeholder="Search people, companies, email or location"></label>'+(sharedView?'':'<span class="workspace-selection" id="workspaceSelected">0 selected</span>')+'<span class="workspace-selection" id="workspaceCount">'+allLeads.length+' prospects</span>'+(sharedView?'':'<button class="workspace-button" id="workspaceExportSelected">Export selected</button>')+'</div><div class="workspace-table-wrap"><table class="workspace-table"><thead><tr>'+selectionHead+'<th>Person</th><th>Company</th><th>Location</th><th>Work email</th><th>LinkedIn</th><th>Email messages</th><th>LinkedIn messages</th><th>Email status</th><th>Review status</th><th>Source</th></tr></thead><tbody id="workspaceRows"></tbody></table></div><div class="workspace-footer"><span id="workspaceCountFooter">'+allLeads.length+' prospects · '+(data.status==="partial"?'Partial results · search finished':'Research complete')+'</span><span>'+(sharedView?'Shared read-only results. Campaign settings cannot be changed from this link.':'Sending is disabled. Review and export your list.')+'</span></div></div></div><div id="workspaceAgentPanel" hidden></div></div><div class="workspace-panel-backdrop" id="workspacePanelBackdrop"><aside class="workspace-panel" role="dialog" aria-modal="true" aria-labelledby="workspacePanelTitle"><div class="workspace-panel-heading"><div><h3 id="workspacePanelTitle">Campaign settings</h3><p>Update your search criteria and outreach drafts.</p></div><button class="workspace-panel-close" id="workspacePanelClose" aria-label="Close">×</button></div><div id="workspacePanelContent"></div><div class="workspace-panel-actions"><button class="workspace-button" id="workspacePanelCancel">Close</button><button class="workspace-button" id="workspaceSave">Save changes</button><button class="workspace-button primary" id="workspaceRerun">Run search again</button></div></aside></div>';
   if(!sharedView){
    document.getElementById("workspaceFilters").addEventListener("click",()=>openPanel("filters"));
    document.getElementById("workspaceTemplates").addEventListener("click",()=>openPanel("templates"));
@@ -87,6 +144,7 @@ window.initCpaResults=(campaignId)=>{
    document.getElementById("workspaceExportSelected").addEventListener("click",()=>{const rows=allLeads.filter(l=>selected.has(String(l["LinkedIn URL"]||l["Work Email"]||l["Company Name"]+"|"+l["First Name"]+"|"+l["Last Name"])));if(!rows.length){toast("Select at least one prospect first.");return;}exportCsv(rows,"selected-prospects.csv");});
    document.getElementById("workspaceSelectAll").addEventListener("change",e=>{filteredLeads().forEach(l=>{const k=String(l["LinkedIn URL"]||l["Work Email"]||l["Company Name"]+"|"+l["First Name"]+"|"+l["Last Name"]);if(e.target.checked)selected.add(k);else selected.delete(k);});renderRows();});
   }
+  document.querySelectorAll("[data-workspace-tab]").forEach(button=>button.addEventListener("click",()=>setWorkspaceTab(button.dataset.workspaceTab)));
   document.getElementById("workspaceExport").addEventListener("click",()=>exportCsv(allLeads,"portfolio-prospects.csv"));
   document.getElementById("workspaceSearch").addEventListener("input",e=>{searchTerm=e.target.value;renderRows();});
   document.getElementById("workspacePanelClose").addEventListener("click",closePanel);
